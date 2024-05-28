@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="WebContextManager">
+    <option name="state">
+      <map>
+        <entry key="file://$PROJECT_DIR$/src/main/webapp/WEB-INF/results/admin/components/area.jsp" value="file://$PROJECT_DIR$/src/main/webapp/WEB-INF/results/admin/components" />
+        <entry key="file://$PROJECT_DIR$/src/main/webapp/WEB-INF/results/admin/components/creazioneNewsletter.jsp" value="file://$PROJECT_DIR$/src/main/webapp/WEB-INF/results/admin/components" />
+        <entry key="file://$PROJECT_DIR$/src/main/webapp/WEB-INF/results/admin/components/dashboard.jsp" value="file://$PROJECT_DIR$/src/main/webapp/WEB-INF/results/admin/components" />
+        <entry key="file://$PROJECT_DIR$/src/main/webapp/WEB-INF/results/admin/components/evento.jsp" value="file://$PROJECT_DIR$/src/main/webapp/WEB-INF/results/admin/components" />
+        <entry key="file://$PROJECT_DIR$/src/main/webapp/WEB-INF/results/admin/components/inserisciNewsletter.jsp" value="file://$PROJECT_DIR$/src/main/webapp/WEB-INF/results/admin/components" />
+        <entry key="file://$PROJECT_DIR$/src/main/webapp/WEB-INF/results/admin/components/newsletter.jsp" value="file://$PROJECT_DIR$/src/main/webapp/WEB-INF/results/admin/components" />
+        <entry key="file://$PROJECT_DIR$/src/main/webapp/WEB-INF/results/admin/components/struttura.jsp" value="file://$PROJECT_DIR$/src/main/webapp/WEB-INF/results/admin/components" />
+        <entry key="file://$PROJECT_DIR$/src/main/webapp/WEB-INF/results/homepage.jsp" value="file://$PROJECT_DIR$/src/main/webapp/WEB-INF/results" />
+        <entry key="file://$PROJECT_DIR$/src/main/webapp/adhbcveninsdcsbh/results/homepage.jsp" value="file://$PROJECT_DIR$/src/main/webapp/adhbcveninsdcsbh/results" />
+      </map>
+    </option>
+  </component>
+</project>

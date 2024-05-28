@@ -1,0 +1,59 @@
+.titolo{
+    font-size: 30px;
+    height: 40px;
+    padding: 5px 10px;
+}
+
+.titolo2{
+    width: auto;
+    font-size: 15px;
+    font-weight: normal;
+    padding: 0 10px;
+    cursor: pointer;
+}
+
+.titolo2:hover{
+    opacity: 0.4;
+}
+
+form{
+    float: left;
+    width: 100%;
+    margin-top: 3%;
+}
+
+form label{
+    width: 50px;
+    font-size: 15px;
+    margin-left: 2%;
+}
+
+form input[type="email"]{
+    width: 80%;
+    margin-left: 1%;
+    margin-top: 2%;
+    border: 1px solid;
+    border-radius: 3px;
+    color: black;
+    height: 50px;
+    padding: 5px;
+}
+
+form input[type="submit"]{
+    width: calc(81% + 50px);
+    margin-left: 2%;
+    margin-top: 2%;
+    border: 2px solid;
+    border-radius: 3px;
+    color: black;
+    float: left;
+    cursor: pointer;
+    height: 30px;
+}
+
+form input[type="submit"]:hover{
+    opacity: 0.8;
+}
+
+
+

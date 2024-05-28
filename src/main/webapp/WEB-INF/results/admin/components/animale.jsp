@@ -1,0 +1,82 @@
+<%--
+  Created by IntelliJ IDEA.
+  User: 2joke
+  Date: 20/05/2024
+  Time: 17:22
+  To change this template use File | Settings | File Templates.
+--%>
+<%@ page contentType="text/html;charset=UTF-8" language="java" %>
+<%@ taglib uri="http://java.sun.com/jsp/jstl/core" prefix="c" %>
+
+<html>
+<head>
+
+    <title>Gestione animali</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="${pageContext.request.contextPath}/css/admin/components/animale.css" type="text/css">
+
+</head>
+<body>
+
+    <div class="main-container">
+        <div class="main">
+
+            <div class="titolo">GESTIONE ANIMALI</div>
+
+            <div class="inserimento">
+                <form action="">
+                    <input type="hidden">
+                    <input type="submit" value="Inserisci nuovo animale">
+                </form>
+            </div>
+
+            <table>
+                <tr>
+                    <th align="left">ID</th>
+                    <th align="left">Nome</th>
+                    <th align="left">Note</th>
+                    <th align="left">IDSpecie</th>
+                    <th align="left">NomeSpecie</th>
+                    <th align="left">IDTipologiaHabitat</th>
+                    <th align="left">NomeTipologiaHabitat</th>
+                    <th align="left">IDhabitat</th>
+                    <th align="left">NomeHabitat</th>
+                    <th align="left">Data Registrazione</th>
+                    <th colspan="2" align="center">Azioni</th>
+                </tr>
+                <c:forEach var="animale" items="${listaAnimali}">
+                    <tr>
+                        <td>${animale.ID}</td>
+                        <td>${animale.nome}</td>
+                        <td>${animale.note}</td>
+                        <td>${animale.IDspecie}</td>
+                        <td>${animale.nomeSpecie}</td>
+                        <td>${animale.IDtipologia_Habitat}</td>
+                        <td>${animale.nomeTipologiaHabitat}</td>
+                        <td>${animale.IDhabitat}</td>
+                        <td>${animale.nomeHabitat}</td>
+                        <td>${animale.data_Registrazione}</td>
+
+                        <form action="" method="post">
+                            <td>
+                                <input type="hidden" name="ID" value="${animale.ID}">
+                                <input class="bottone" type="submit" value="Modifica">
+                            </td>
+                        </form>
+
+                        <form action="" method="post">
+                            <td>
+                                <input type="hidden" name="ID" value="${animale.ID}">
+                                <input class="bottone" type="submit" value="Elimina">
+                            </td>
+                        </form>
+
+                    </tr>
+                </c:forEach>
+            </table>
+
+        </div>
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,50 @@
+.titolo{
+    font-size: 30px;
+    height: 40px;
+    padding: 5px 10px;
+}
+
+.titolo2{
+    width: auto;
+    font-size: 15px;
+    font-weight: normal;
+    padding: 0 10px;
+    cursor: pointer;
+    margin-bottom: 25px;
+}
+
+.titolo2:hover{
+    opacity: 0.4;
+}
+
+/*************************************************************************/
+
+form {
+    display: flex;
+    flex-direction: column;
+}
+
+label {
+    margin-top: 10px;
+}
+
+input, textarea, button {
+    margin-top: 5px;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+}
+
+input[type="file"]:hover{
+    opacity: 0.9;
+}
+
+button {
+    border: 2px solid;
+    cursor: pointer;
+    margin-top: 15px;
+}
+
+button:hover {
+    opacity: 0.8;
+}

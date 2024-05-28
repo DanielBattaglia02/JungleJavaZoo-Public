@@ -1,0 +1,76 @@
+/*componente grafica comune a tutte le pagine*/
+
+body{
+    margin: 0;
+    font-family: Arial Black, serif;
+}
+
+/*****************************************************/
+
+.header {
+    width: 100%;
+    background-color: #f6f6f6;
+    height: 15%;
+    float: left;
+}
+
+.header img {
+    margin: 0 30% 0 30%;
+    width: 40%;
+    float: left;
+}
+
+/*****************************************************************************/
+
+.box{
+    margin: 5% 25% 5% 25%;
+    width: 50%;
+    background-color: #f6f6f6;
+    float: left;
+    position: relative;
+}
+
+.box .leftside{
+    width: 75%;
+    float: left;
+}
+
+.box .rightside{
+    width: 25%;
+    float: left;
+    position: absolute;
+    bottom: 0;
+    right: 0;
+}
+
+/*****************************************************/
+
+.leftside form input[type="text"], .leftside form input[type="password"]{
+    padding: 5%;
+    width: 96%;
+    margin: 0 2% 0 2%;
+    float: left;
+}
+
+.leftside form input[type="submit"]{
+    padding: 5%;
+    width: 96%;
+    margin: 0 2% 2% 2%;
+    float: left;
+}
+
+.leftside h1{
+    width: 100%;
+    padding: 10px 0;
+}
+
+/**************************************************************/
+
+.rightside img{
+    width: 100%;
+}
+
+
+
+
+
