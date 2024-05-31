@@ -8,7 +8,7 @@ import jakarta.servlet.http.HttpSession;
 
 import java.io.IOException;
 
-@WebFilter({"/visualizza-servlet-admin", "/statistiche-servlet", "/elimina-servlet-admin", "/inserisci-servlet-admin"})
+@WebFilter(filterName = "FiltroSessioneAdmin", urlPatterns = {"/visualizza-servlet-admin", "/statistiche-servlet", "/elimina-servlet-admin", "/inserisci-servlet-admin"})
 public class FiltroSessioneAdmin implements Filter
 {
     public void doFilter(ServletRequest request, ServletResponse response, FilterChain chain)

@@ -95,13 +95,13 @@
                 </form>
 
                 <div class="colonna">
-                    <div class="box" onclick="visualizzaStrutture()">
-                        <div class="titolo">STRUTTURE</div>
+                    <div class="box" onclick="visualizzaHabitat()">
+                        <div class="titolo">HABITAT</div>
                     </div>
                 </div>
                 <!-- Form nascosto -->
-                <form id="strutture" action="visualizza-servlet-admin" method="post" style="display:none;">
-                    <input type="hidden" name="pageName" value="struttura">
+                <form id="habitat" action="visualizza-servlet-admin" method="post" style="display:none;">
+                    <input type="hidden" name="pageName" value="habitat">
                 </form>
 
             </div>
@@ -138,7 +138,7 @@
             document.getElementById('aree').submit();
         }
         function visualizzaStrutture() {
-            document.getElementById('strutture').submit();
+            document.getElementById('habitat').submit();
         }
     </script>
 

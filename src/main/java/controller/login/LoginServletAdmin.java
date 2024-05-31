@@ -42,6 +42,7 @@ public class LoginServletAdmin extends HttpServlet
 
                 session.setAttribute("ID", userId);
                 session.setAttribute("username", username);
+                session.setAttribute("ruolo", "admin");
 
                 response.sendRedirect("visualizza-servlet-admin?pageName=dashboard");
             }

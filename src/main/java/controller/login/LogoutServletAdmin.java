@@ -19,7 +19,6 @@ public class LogoutServletAdmin extends HttpServlet
 
         if (session != null)
         {
-            session.removeAttribute("id");      //rimuove l'attributo id dalla sessione corrente
             session.invalidate();      //Invalida la sessione corrente
         }
 
