@@ -59,12 +59,6 @@ public class VisualizzaServletAdmin extends HttpServlet
             List<Habitat> listaHabitat = habitatDAO.visualizzaTutto();
             request.setAttribute("listaHabitat", listaHabitat);
         }
-        else if (pageName.equals("bar_ristorante"))
-        {
-            BarRistoranteDAO barRistoranteDAO = new BarRistoranteDAO();
-            List<BarRistorante> listaBarRistorante = barRistoranteDAO.visualizzaTutto();
-            request.setAttribute("listaBarRistorante", listaBarRistorante);
-        }
         else if (pageName.equals("animale"))
         {
             AnimaleDAO animaleDAO = new AnimaleDAO();
