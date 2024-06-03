@@ -2,8 +2,9 @@
 .header{
     float: left;
     width: 100%;
-    position: fixed;
     height: 110px;
+    position: fixed;
+    overflow: hidden;
 }
 
 /***************************prima sezione della pagina**********************************/
@@ -53,38 +54,141 @@
     background-color: #f6e7d5;
     box-shadow: 0 10px 10px rgba(0, 0, 0, 0.5);
     width: calc(100% - 40px);
+    overflow: visible; /* Permette agli elementi figlio di uscire al di fuori del contenitore */
 }
 
 .logo{
     width: 50px;
 }
 
-.menu{
+.menu1, .menu2{
     margin: 0;
 }
 
-.menu ul{
+.menu1 ul, .menu2 ul{
     padding: 0;
     margin: 0;
     font-size: 0;
-    border-radius: 3px;
     background-color: #de9003;
 }
 
-.menu li{
+.menu1 li, .menu2 li{
     display: inline-block;
     margin: 0;
     font-size: 16px; /* Ripristina la dimensione del carattere desiderata */
 }
 
-.menu a{
+.menu1 a, .menu2 a{
     padding: 15px 15px;
     display: block;
     text-decoration: none;
     color: white;
     font-weight: 200;
+    user-select: none; /* Impedisce la selezione del testo */
 }
 
-.menu li:hover{
+.menu1 li:hover, .menu2 li:hover{
     background-color: #d28901;
+}
+
+/*********************************************************/
+
+.hamburger {
+    display: none;
+}
+
+.hamburger .bar {
+    width: 25px;
+    height: 3px;
+    background-color: black;
+    margin: 4px 0;
+}
+
+/********************************************************/
+
+.dropdown {
+    position: relative;
+    display: inline-block;
+}
+
+.dropbtn {
+    cursor: pointer;
+}
+
+.dropbtn:hover{
+    background-color: #d28901;
+}
+
+.dropdown-content {
+    display: none;
+    overflow: auto;
+    z-index: 1;
+    position: fixed;
+    transition: all 0.9s cubic-bezier(.215, .61, .355, 1);
+}
+
+.dropdown-content a {
+    display: block;
+    text-decoration: none;
+    color: white;
+    font-weight: 200;
+    transition: all 0.9s cubic-bezier(.215, .61, .355, 1);
+}
+
+.dropdown-content a:hover {
+    background-color: #d28901;
+}
+
+.show2 {
+    display: block;
+}
+
+/* Stile per la freccia */
+.dropdown .arrow {
+    margin-left: 3px; /* Aggiungi un margine sinistro per separare la freccia dal testo */
+    font-size: 12px; /* Imposta la dimensione del carattere della freccia */
+}
+
+/*********************************************************/
+
+@media (max-width: 1088px)
+{
+    .menu1 {
+        margin: 0;
+        right: -100%;
+        width: 100%;
+        position: fixed; /* Cambio da absolute a fixed */
+        top: 109px;
+        background-color: #de9003;
+        border-radius: 0;
+        height: 100vh; /* Altezza del menu a schermo intero */
+        z-index: 10; /* Assicurati che sia sopra altri contenuti */
+        transition: all 0.3s cubic-bezier(.215, .61, .355, 1);
+    }
+
+    .menu1 li{
+        width: 100%;
+        text-align: center;
+    }
+
+    .hamburger {
+        display: block;
+    }
+
+    .menu1.show {
+        right: 0;
+        display: block;
+        transition: all 0.3s cubic-bezier(.215, .61, .355, 1);
+    }
+
+    .menu1.show li {
+        width: 100%;
+        text-align: center;
+    }
+
+    /*******************************************************************/
+
+    .show2 {
+        position: relative;
+    }
 }
