@@ -5,6 +5,7 @@
     height: 110px;
     position: fixed;
     overflow: hidden;
+    box-shadow: 0 5px 10px rgba(0, 0, 0, 0.5); /* Ombra solo nella parte inferiore */
 }
 
 /***************************prima sezione della pagina**********************************/
@@ -124,7 +125,6 @@
     overflow: auto;
     z-index: 1;
     position: fixed;
-    transition: all 0.9s cubic-bezier(.215, .61, .355, 1);
 }
 
 .dropdown-content a {
@@ -132,7 +132,6 @@
     text-decoration: none;
     color: white;
     font-weight: 200;
-    transition: all 0.9s cubic-bezier(.215, .61, .355, 1);
 }
 
 .dropdown-content a:hover {
@@ -144,9 +143,10 @@
 }
 
 /* Stile per la freccia */
-.dropdown .arrow {
-    margin-left: 3px; /* Aggiungi un margine sinistro per separare la freccia dal testo */
-    font-size: 12px; /* Imposta la dimensione del carattere della freccia */
+.arrow {
+    margin-left: 1px; /* Aggiungi un margine sinistro per separare la freccia dal testo */
+    font-size: 16px; /* Imposta la dimensione del carattere della freccia */
+
 }
 
 /*********************************************************/

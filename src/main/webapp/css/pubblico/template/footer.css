@@ -1,0 +1,151 @@
+
+.footer-container{
+    float:left;
+    width: 100%;
+    height: auto;
+    background-color: #f6e7d5;
+}
+
+/************************************************************************/
+
+.footer-container .newsletter-container{
+    float: left;
+    margin: 2% 4%;
+    width: 92%;
+}
+
+.footer-container .newsletter-container .titolo{
+    font-size: 30px;
+    float: left;
+    font-weight: bold;
+    padding: 10px;
+}
+
+.footer-container .newsletter-container .descrizione{
+    float: left;
+    font-size: 20px;
+    width: calc(100% - 20px);
+    padding: 10px;
+}
+
+.footer-container .newsletter-container .input-newsletter{
+    float: left;
+    width: calc(100% - 20px);
+    padding: 10px;
+}
+
+.footer-container .newsletter-container .input-newsletter input[type=submit], input[type=email]{
+    float: left;
+    padding: 10px;
+}
+
+.footer-container .newsletter-container .input-newsletter input[type=submit]{
+    margin-left: 5px;
+    background-color: #de9003;
+    font-family: Verdana;
+    color: white;
+}
+
+.footer-container .newsletter-container .input-newsletter input[type=submit]:hover{;
+    background-color: #d28901;
+    cursor: pointer;
+}
+
+/*******************************************************************************/
+
+.footer-container .pagine-container{
+    float: left;
+    margin: 2% 4%;
+    width: 92%;
+}
+
+.footer-container .pagine-container .box{
+    float: left;
+    width: 20%;
+    padding: 2.5%;
+    text-align: left;
+    font-size: 18px;
+}
+
+.footer-container .pagine-container .box a{
+    float: left;
+    text-decoration: none;
+    color: black;
+    width: 100%;
+    padding: 3px 0;
+}
+
+.footer-container .pagine-container .box a:hover{
+    opacity: 0.8;
+}
+
+.footer-container .pagine-container .box .tipo{
+    float: left;
+    width: 100%;
+    padding: 2px 0;
+    font-weight: bold;
+    user-select: none; /* Impedisce la selezione del testo */
+}
+
+/************************************************************************************/
+
+.footer-container .social-container{
+    float: left;
+    margin: 0 4% 1% 4%;
+    width: 92%;
+}
+
+.footer-container .social-container .box-container{
+    float: left;
+}
+
+.footer-container .social-container .box-container .box{
+    float: left;
+    font-weight: bold;
+    padding: 10px;
+}
+
+.footer-container .social-container .box-container .box .icona{
+    width: 30px;
+    height: 30px;
+    float: left;
+}
+
+.footer-container .social-container .box-right{
+    font-size: 30px;
+    float: right;
+    font-weight: bold;
+    padding: 2px;
+}
+
+.footer-container .social-container .box-container .box a, .footer-container .social-container .box-right a{
+    text-decoration: none;
+    cursor: pointer;
+    color: black;
+}
+
+
+/**********************************************************************************************/
+
+@media (max-width: 685px)
+{
+    .footer-container .pagine-container .box{
+        width: 95%;
+        text-align: center;
+    }
+
+    /*******************************************************************/
+
+    .footer-container .social-container .box-container{
+        float: left;
+        width: 100%;
+        display: flex;
+        justify-content: center;
+    }
+
+    .footer-container .social-container .box-right{
+        float: left;
+        width: 100%;
+        text-align: center;
+    }
+}

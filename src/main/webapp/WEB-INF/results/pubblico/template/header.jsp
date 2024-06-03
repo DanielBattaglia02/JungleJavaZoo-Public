@@ -29,7 +29,7 @@
                     <li><a href="">HOME</a></li>
                     <li><a href="">CHI SIAMO</a></li>
                     <li class="dropdown">
-                        <a onclick="myFunction()" class="dropbtn">SCOPRI IL PARCO<span class="arrow" onclick="myFunction()">&#9662;</span></a>
+                        <a class="dropbtn">SCOPRI IL PARCO<span class="arrow">&#9662;</span></a>
                         <!-- Tendina sotto "Scopri il parco" -->
                         <ul id="myDropdown" class="dropdown-content">
                             <li><a href="">ANIMALI</a></li>
@@ -65,16 +65,15 @@
             menu1.classList.toggle("show");
         });
 
-        function myFunction() {
+        document.querySelector('.arrow').addEventListener("click", function() {
             document.getElementById("myDropdown").classList.toggle("show2");
-        }
+        });
 
         // Close the dropdown if the user clicks outside of it
         window.onclick = function(event) {
-            if (!event.target.matches('.dropbtn')) {
+            if (!event.target.matches('.dropbtn') && !event.target.matches('.arrow')) {
                 var dropdowns = document.getElementsByClassName("dropdown-content");
-                var i;
-                for (i = 0; i < dropdowns.length; i++) {
+                for (var i = 0; i < dropdowns.length; i++) {
                     var openDropdown = dropdowns[i];
                     if (openDropdown.classList.contains('show2')) {
                         openDropdown.classList.remove('show2');
