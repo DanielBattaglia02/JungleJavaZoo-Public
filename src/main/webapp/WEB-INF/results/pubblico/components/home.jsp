@@ -16,7 +16,11 @@
 </head>
 <body>
 
-<div style="height: 20%; top:109px;"></div>
+    <div class="main-container">
+        <div class="main">
+            c
+        </div>
+    </div>
 
 </body>
 </html>
