@@ -58,12 +58,17 @@
     </div>
 
     <script>
+
+        /********per rimpicciolire il menù*********/
+
         let hamburger = document.querySelector('.hamburger');
         let menu1 = document.querySelector('.menu1');
 
         hamburger.addEventListener("click", function() {
             menu1.classList.toggle("show");
         });
+
+        /**********per mostrare il dropdown, ovvero il menù a tendina********************/
 
         document.querySelector('.arrow').addEventListener("click", function() {
             document.getElementById("myDropdown").classList.toggle("show2");

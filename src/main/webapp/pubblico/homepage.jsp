@@ -25,8 +25,14 @@
         <!-- comprende loghi e navbar -->
     <jsp:include page="<%= headerPath %>" />
 
-        <!-- comprende il main della pagina in cui si vuole navigare -->
-    <jsp:include page="<%= pageName %>" />
+        <div class="main-container">
+            <div class="main">
+
+                <!-- comprende il main della pagina in cui si vuole navigare -->
+                <jsp:include page="<%= pageName %>" />
+
+            </div>
+        </div>
 
         <!-- comprende newsletter, collegamento a pagine e documenti -->
     <jsp:include page="<%= footerPath %>" />

@@ -4,3 +4,20 @@ body{
     color: black;
     font-family: Verdana;
 }
+
+/*******************************************************************/
+
+.main-container{
+    margin-top: 109px;
+    float: left;
+    width: 100%; /* optional, you can adjust as needed */
+    background-color: #f6e7d5;
+}
+
+.main-container .main{
+    float: left;
+    padding: 4px 10px;
+    margin: 2% 4%;
+    width: 92%;
+    background-color: #f6e7d5;
+}

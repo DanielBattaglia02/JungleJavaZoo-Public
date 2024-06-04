@@ -16,11 +16,33 @@
 </head>
 <body>
 
-    <div class="main-container">
-        <div class="main">
-            c
+    <!-- slideshow -->
+    <div class="slideshow-container">
+
+        <div class="mySlides fade">
+            <div class="numbertext">1 / 2</div>
+            <img src="${pageContext.request.contextPath}/img/slideshow/tigre.jpg" style="width:100%">
+            <div class="text">SCOPRI I NOSTRI ANIMALI</div>
         </div>
+
+        <div class="mySlides fade">
+            <div class="numbertext">2 / 2</div>
+            <img src="${pageContext.request.contextPath}/img/slideshow/serpente.jpg" style="width:100%">
+            <div class="text">GUARDA I NOSTRI HABITAT</div>
+        </div>
+
+        <a class="prev" onclick="plusSlides(-1)">❮</a>
+        <a class="next" onclick="plusSlides(1)">❯</a>
+
     </div>
+    <br>
+
+    <div style="text-align:center">
+        <span class="dot" onclick="currentSlide(1)"></span>
+        <span class="dot" onclick="currentSlide(2)"></span>
+    </div>
+
+    <script src="${pageContext.request.contextPath}/js/slideshow.js"></script>
 
 </body>
 </html>

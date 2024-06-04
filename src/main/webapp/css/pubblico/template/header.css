@@ -6,6 +6,7 @@
     position: fixed;
     top: 0;
     box-shadow: 0 5px 10px rgba(0, 0, 0, 0.5); /* Ombra solo nella parte inferiore */
+    z-index: 1000; /* Imposta uno z-index elevato per la navbar */
 }
 
 /***************************prima sezione della pagina**********************************/
@@ -54,7 +55,7 @@
     padding: 10px 20px;
     background-color: #f6e7d5;
     box-shadow: 0 10px 10px rgba(0, 0, 0, 0.5);
-    width: calc(100% - 40px);
+    width: 100%;
     overflow: visible; /* Permette agli elementi figlio di uscire al di fuori del contenitore */
 }
 
