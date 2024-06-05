@@ -21,13 +21,13 @@
 
         <div class="mySlides fade">
             <div class="numbertext">1 / 2</div>
-            <img src="${pageContext.request.contextPath}/img/slideshow/tigre.jpg" style="width:100%">
+            <img src="${pageContext.request.contextPath}/img/slideshow/tigre.jpg">
             <div class="text">SCOPRI I NOSTRI ANIMALI</div>
         </div>
 
         <div class="mySlides fade">
             <div class="numbertext">2 / 2</div>
-            <img src="${pageContext.request.contextPath}/img/slideshow/serpente.jpg" style="width:100%">
+            <img src="${pageContext.request.contextPath}/img/slideshow/serpente.jpg">
             <div class="text">GUARDA I NOSTRI HABITAT</div>
         </div>
 
@@ -41,6 +41,55 @@
         <span class="dot" onclick="currentSlide(1)"></span>
         <span class="dot" onclick="currentSlide(2)"></span>
     </div>
+
+    <div class="gallery-container">
+        <div class="box1">
+            <a>
+                <img src="${pageContext.request.contextPath}/img/galleria/elefante.jpg">
+            </a>
+        </div>
+        <div class="box2">
+            <a>
+                <img src="${pageContext.request.contextPath}/img/galleria/lemure.jpg">
+            </a>
+        </div>
+        <div class="box3">
+            <a>
+                <img src="${pageContext.request.contextPath}/img/galleria/aquila.png">
+            </a>
+        </div>
+        <div class="box4">
+            <a>
+                <img src="${pageContext.request.contextPath}/img/galleria/squalo.png">
+            </a>
+        </div>
+    </div>
+
+    <div class="calendar-container">
+        <div class="month">
+            <ul>
+                <li class="prev" id="prev">&#10094;</li>
+                <li class="next" id="next">&#10095;</li>
+                <li id="month-year"></li>
+            </ul>
+        </div>
+
+        <ul class="weekdays">
+            <li>Lun</li>
+            <li>Mar</li>
+            <li>Mer</li>
+            <li>Gio</li>
+            <li>Ven</li>
+            <li>Sab</li>
+            <li>Dom</li>
+        </ul>
+
+        <ul class="days" id="days">
+            <!-- I giorni verranno generati dinamicamente con JavaScript -->
+        </ul>
+    </div>
+
+    <script src="${pageContext.request.contextPath}/js/calendar.js"></script>
 
     <script src="${pageContext.request.contextPath}/js/slideshow.js"></script>
 
