@@ -139,40 +139,44 @@ body {
     margin: 2% 0;
     border: 5px solid black;
     overflow: hidden;
+    height: auto;
  }
 
 .gallery-container .box1{
     width: 60%;
     float: left;
-    height: 330px;
     overflow: hidden;
+    padding: 0;
 }
 
 .gallery-container .box2{
     width: 40%;
     float: left;
-    height: 330px;
     overflow: hidden;
+    padding: 0;
 }
 
 .gallery-container .box3{
     width: 40%;
     float: left;
-    height: 350px;
     overflow: hidden;
+    padding: 0;
 }
 
 .gallery-container .box4{
     width: 60%;
     float: left;
-    height: 350px;
     overflow: hidden;
+    padding: 0;
 }
 
 .gallery-container .box1 img, .gallery-container .box2 img, .gallery-container .box3 img, .gallery-container .box4 img{
     width: 100%;
     float: left;
+    overflow: hidden;
 }
+
+
 
 /**************************************calendario********************************************/
 
@@ -296,5 +300,146 @@ body {
 
     .days li.active {
         padding: 2px;
+    }
+}
+
+/****************************************************************************/
+
+.main-part-container{
+    margin: 2% 4%;
+    width: 92%;
+    float: left;
+}
+
+.main-part-container .img{
+    width: 30%;
+    padding: 2%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    float: left;
+    height: 70%;
+}
+
+.main-part-container .img img{
+    width: 100%;
+    border-bottom-right-radius: 10px;
+    float: left;
+}
+
+.main-part-container .contenuto{
+    width: 70%;
+    float: left;
+    padding: 50px 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    height: 70%;
+}
+
+.main-part-container .contenuto .titolo{
+    width: 100%;
+    float: left;
+    text-align: center;
+    padding: 15px;
+    font-weight: bold;
+    font-size: 40px;
+    color: #de9003;
+    display: block;
+}
+
+.main-part-container .contenuto .descrizione{
+    width: 100%;
+    float: left;
+    padding: 10px 50px;
+    font-size: 20px;
+    text-align: justify;
+    margin-bottom: 15px;
+    font-weight: bold;
+    display: block;
+}
+
+.main-part-container .contenuto .input{
+    width: 100%;
+    float: left;
+    padding: 20px;
+    font-size: 20px;
+    background-color: #de9003;
+    text-align: center;
+    border-radius: 20px;
+    color: white;
+}
+
+.main-part-container .contenuto .input:hover{
+    cursor: pointer;
+    background-color: #d28901;
+}
+
+@media screen and (max-width: 600px) {
+    .main-part-container{
+        width: 100%;
+        margin: 0;
+    }
+
+    .main-part-container .img{
+        width: 20%;
+        padding: 0;
+        height: 50%;
+    }
+
+    .main-part-container .contenuto{
+        width: 80%;
+        padding: 10px 10px;
+        height: 50%;
+    }
+
+    .main-part-container .contenuto .titolo{
+        padding: 2px;
+        font-size: 20px;
+    }
+
+    .main-part-container .contenuto .descrizione{
+        padding: 2px;
+        font-size: 10px;
+    }
+
+    .main-part-container .contenuto .input{
+        padding: 2px;
+        font-size: 10px;
+    }
+}
+
+@media screen and (min-width: 600px) and (max-width: 1050px){
+    .main-part-container{
+        width: 100%;
+        margin: 0;
+    }
+
+    .main-part-container .img{
+        width: 20%;
+        padding: 0;
+        height: 60%;
+    }
+
+    .main-part-container .contenuto{
+        width: 80%;
+        padding: 15px;
+        height: 60%;
+    }
+
+    .main-part-container .contenuto .titolo{
+        padding: 5px;
+        font-size: 25px;
+    }
+
+    .main-part-container .contenuto .descrizione{
+        padding: 5px;
+        font-size: 15px;
+    }
+
+    .main-part-container .contenuto .input{
+        padding: 5px;
+        font-size: 15px;
     }
 }
