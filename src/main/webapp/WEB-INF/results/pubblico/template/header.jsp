@@ -57,35 +57,44 @@
 
     </div>
 
+    <!-- rimpicciolire il menù1 -->
     <script>
-
-        /********per rimpicciolire il menù*********/
-
         let hamburger = document.querySelector('.hamburger');
         let menu1 = document.querySelector('.menu1');
 
         hamburger.addEventListener("click", function() {
             menu1.classList.toggle("show");
         });
+    </script>
 
-        /**********per mostrare il dropdown, ovvero il menù a tendina********************/
+    <!-- per mostrare il dropdown, ovvero il menù a tendina -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            var dropbtn = document.querySelector('.dropbtn');
+            var dropdown = document.querySelector('.dropdown-content');
 
-        document.querySelector('.arrow').addEventListener("click", function() {
-            document.getElementById("myDropdown").classList.toggle("show2");
-        });
-
-        // Close the dropdown if the user clicks outside of it
-        window.onclick = function(event) {
-            if (!event.target.matches('.dropbtn') && !event.target.matches('.arrow')) {
-                var dropdowns = document.getElementsByClassName("dropdown-content");
-                for (var i = 0; i < dropdowns.length; i++) {
-                    var openDropdown = dropdowns[i];
-                    if (openDropdown.classList.contains('show2')) {
-                        openDropdown.classList.remove('show2');
-                    }
-                }
+            // Funzione per mostrare il dropdown
+            function showDropdown() {
+                dropdown.classList.add('show2');
             }
-        }
+
+            // Mostra il dropdown quando il mouse passa sopra il bottone
+            dropbtn.addEventListener('mouseenter', showDropdown);
+
+            // Nasconde il dropdown quando il mouse lascia il dropdown
+            dropdown.addEventListener('mouseleave', function(event) {
+                if (!dropbtn.contains(event.relatedTarget)){
+                    dropdown.classList.remove('show2');
+                }
+            });
+
+            // Nasconde il dropdown quando il mouse lascia il bottone
+            dropbtn.addEventListener('mouseleave', function(event) {
+                if (!dropdown.contains(event.relatedTarget)) {
+                    dropdown.classList.remove('show2');
+                }
+            });
+        });
     </script>
 
 </body>

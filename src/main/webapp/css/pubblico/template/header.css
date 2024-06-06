@@ -117,17 +117,13 @@
     cursor: pointer;
 }
 
-.dropbtn:hover {
-    background-color: #d28901;
-}
-
 .dropdown-content {
     display: none;
     position: absolute;
     background-color: #de9003; /* Background color for dropdown */
-    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2); /* Add shadow to dropdown */
     z-index: 1;
-    right: 0;
+    width: 100%;
+    text-align: center;
 }
 
 .dropdown-content li {
@@ -145,14 +141,23 @@
     background-color: #d28901;
 }
 
+/* Stile per la freccia */
+.arrow {
+    display: inline-block;
+    margin-left: 1px;
+    font-size: 20px;
+    transition: transform 0.5s ease, opacity 0.3s ease; /* Aggiungi la transizione per l'opacità */
+}
+
 .show2 {
     display: block;
 }
 
-/* Stile per la freccia */
-.arrow {
-    margin-left: 1px;
-    font-size: 16px;
+/* Stile per quando il mouse passa sopra il bottone e muove la freccia */
+.dropdown:hover .arrow {
+    background-color: #d28901;
+    transform: translateY(5px); /* Sposta l'elemento leggermente verso il basso */
+    opacity: 0.5; /* Rende l'elemento opaco */
 }
 
 /*********************************************************/

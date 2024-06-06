@@ -111,7 +111,7 @@
                 <img src="${pageContext.request.contextPath}/img/galleria/tucano.png">
             </div>
             <div class="contenuto">
-                <div class="titolo">ECCO COME CONTATTARCI</div>
+                <div class="titolo">COME CONTATTARCI</div>
                 <div class="descrizione">
                     Attraverso il nostro form di contatto potrai chiedere supporto per qualsiasi
                     problematica e chiedere informazioni in merito a ciò che riguarda lo zoo.
