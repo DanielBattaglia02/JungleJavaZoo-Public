@@ -10,6 +10,11 @@
     {
         pageName = "/WEB-INF/results/pubblico/components/home.jsp";
     }
+    else
+    {
+        pageName = "/WEB-INF/results/pubblico/components/" + pageName +".jsp";
+    }
+
 %>
 
 <html>
@@ -22,20 +27,20 @@
 </head>
 <body>
 
-        <!-- comprende loghi e navbar -->
-    <jsp:include page="<%= headerPath %>" />
+<!-- comprende loghi e navbar -->
+<jsp:include page="<%= headerPath %>" />
 
-        <div class="main-container">
-            <div class="main">
+<div class="main-container">
+    <div class="main">
 
-                <!-- comprende il main della pagina in cui si vuole navigare -->
-                <jsp:include page="<%= pageName %>" />
+        <!-- comprende il main della pagina in cui si vuole navigare -->
+        <jsp:include page="<%= pageName %>" />
 
-            </div>
-        </div>
+    </div>
+</div>
 
-        <!-- comprende newsletter, collegamento a pagine e documenti -->
-    <jsp:include page="<%= footerPath %>" />
+<!-- comprende newsletter, collegamento a pagine e documenti -->
+<jsp:include page="<%= footerPath %>" />
 
 </body>
 </html>

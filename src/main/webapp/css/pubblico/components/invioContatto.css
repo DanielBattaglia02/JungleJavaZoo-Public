@@ -1,0 +1,28 @@
+h2 {
+    text-align: center;
+}
+
+.message {
+    color: #01ab03;
+    text-align: center;
+    font-family: Verdana;
+}
+
+.button {
+    margin-top: 20px;
+    text-align: center;
+    font-family: Verdana;
+}
+
+.button input[type="submit"] {
+    margin-top: 20px;
+    padding: 10px;
+    background-color: #de9003;
+    font-family: Verdana;
+    color: white;
+}
+
+.button input[type="submit"]:hover {
+    background-color: #d28901;
+    cursor: pointer;
+}

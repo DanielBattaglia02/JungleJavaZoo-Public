@@ -14,11 +14,10 @@ public class AnimaleDAO {
     public List<Animale> visualizzaTutto() {
         List<Animale> animali = new ArrayList<>();
 
-        String query = "SELECT a.*, h.nome AS nomeHabitat , s.nome AS nomeSpecie, th.nome AS nomeTipologiaHabitat " +
+        String query = "SELECT a.*, h.nome AS nomeHabitat , s.nome AS nomeSpecie " +
                 "FROM animale a " +
                 "JOIN habitat h ON a.IDhabitat = h.ID " +
-                "JOIN specie s ON a.IDspecie = s.ID " +
-                "JOIN tipologia_habitat th ON a.IDtipologia_Habitat = th.ID";
+                "JOIN specie s ON a.IDspecie = s.ID";
 
         try
         {
@@ -35,10 +34,8 @@ public class AnimaleDAO {
                 String nomeHabitat = resultSet.getString("nomeHabitat");
                 int IDspecie = resultSet.getInt("IDspecie");
                 String nomeSpecie = resultSet.getString("nomeSpecie");
-                int IDtipologiaHabitat = resultSet.getInt("IDtipologia_Habitat");
-                String nomeTipologiaHabitat = resultSet.getString("nomeTipologiaHabitat");
 
-                Animale animale = new Animale(ID, nome, note, dataRegistrazione, IDhabitat, nomeHabitat, IDspecie, nomeSpecie, IDtipologiaHabitat, nomeTipologiaHabitat);
+                Animale animale = new Animale(ID, nome, note, dataRegistrazione, IDhabitat, nomeHabitat, IDspecie, nomeSpecie);
                 animali.add(animale);
             }
         }
@@ -62,5 +59,48 @@ public class AnimaleDAO {
         }
 
         return animali;
+    }
+
+    public String eliminaSingolo(int id)
+    {
+        String result = null;
+
+        try
+        {
+            String query = "DELETE FROM animale WHERE ID=?";
+
+            PreparedStatement statement = connessione.getConnection().prepareStatement(query);
+            statement.setInt(1, id);
+            int rowsAffected = statement.executeUpdate();
+
+            if (rowsAffected > 0)
+            {
+                result = "1";   //eliminazione avvenuta con successo
+            }
+            else
+            {
+                result = "2";   //problemi nell'eliminazione
+            }
+        }
+        catch (SQLException e)
+        {
+            throw new RuntimeException(e);
+        }
+        finally
+        {
+            if (connessione != null)
+            {
+                try
+                {
+                    connessione.closeConnection();
+                }
+                catch (SQLException e)
+                {
+                    throw new RuntimeException(e);
+                }
+            }
+        }
+
+        return result;
     }
 }

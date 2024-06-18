@@ -23,8 +23,8 @@
                 Inserendo la tua e-mail, potrai rimanere aggiornato su tutte le novità del nostro zoo.
             </div>
             <div class="input-newsletter">
-                <form method="post" action="">
-                    <input type="hidden" name="" value="">
+                <form method="post" action="visualizza-servlet-pubblico">
+                    <input type="hidden" name="pageName" value="verifica">
                     <input type="email" name="email" id="email">
                     <input type="submit" value="INVIA">
                 </form>
@@ -34,12 +34,12 @@
         <div class="pagine-container">
             <div class="box">
                 <div class="tipo">PAGINE</div>
-                <a href="">Home</a>
+                <a  onclick="redirectTo('contattaci')">Home</a>
                 <a href="">Chi siamo</a>
                 <a href="">Animali</a>
                 <a href="">Habitat</a>
                 <a href="">Tariffe</a>
-                <a href="">Contattaci</a>
+                <a onclick="redirectTo('contattaci')">Contattaci</a>
             </div>
             <div class="box">
                 <div class="tipo">ACQUISTI</div>
@@ -49,15 +49,15 @@
             </div>
             <div class="box">
                 <div class="tipo">DOCUMENTI</div>
-                <a href="">&copy;Copyright 2024</a>
-                <a href="">Cookie policy</a>
-                <a href="">Privacy policy</a>
+                <a>&copy;Copyright 2024</a>
+                <a>Cookie policy</a>
+                <a>Privacy policy</a>
             </div>
             <div class="box">
                 <div class="tipo">CONTATTI</div>
-                <a href="">email@gmail.com</a>
-                <a href="">pec@pec.it</a>
-                <a href="">fax:fax000asdsaf</a>
+                <a>email@gmail.com</a>
+                <a>pec@pec.it</a>
+                <a>fax:fax000asdsaf</a>
             </div>
         </div>
 
@@ -77,9 +77,21 @@
                 </div>
             </div>
 
-            <div class="box-right"><a href="">JungleJavaZoo</a></div>
+            <div class="box-right"><a onclick="redirectTo('home')">JungleJavaZoo</a></div>
+
+            <form id="hiddenForm" action="visualizza-servlet-pubblico" method="post" style="display:none;">
+                <input type="hidden" name="pageName" id="hiddenPageName" value="">
+            </form>
         </div>
     </div>
+
+    <script type="text/javascript">
+        function redirectTo(pageName)
+        {
+            document.getElementById('hiddenPageName').value = pageName;
+            document.getElementById('hiddenForm').submit();
+        }
+    </script>
 
 </body>
 </html>

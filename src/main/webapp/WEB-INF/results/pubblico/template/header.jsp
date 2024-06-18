@@ -20,13 +20,13 @@
         </div>
 
         <div class="contenitore-navbar">
-            <a href="">
+            <a onclick="redirectTo('home')">
                 <img class="logo" src="${pageContext.request.contextPath}/img/aziendale/logo.png">
             </a>
 
             <navbar class="menu1">
                 <ul>
-                    <li><a href="">HOME</a></li>
+                    <li><a onclick="redirectTo('home')">HOME</a></li>
                     <li><a href="">CHI SIAMO</a></li>
                     <li class="dropdown">
                         <a class="dropbtn">SCOPRI IL PARCO<span class="arrow">&#9662;</span></a>
@@ -37,10 +37,14 @@
                         </ul>
                     </li>
                     <li><a href="">TARIFFE</a></li>
-                    <li><a href="">CONTATTACI</a></li>
+                    <li><a onclick="redirectTo('contattaci')">CONTATTACI</a></li>
                     <li><a href="">ACQUISTA IL TUO BIGLIETTO</a></li>
                 </ul>
             </navbar>
+
+            <form id="hiddenForm" action="visualizza-servlet-pubblico" method="post" style="display:none;">
+                <input type="hidden" name="pageName" id="hiddenPageName" value="">
+            </form>
 
             <navbar class="menu2">
                 <ul>
@@ -95,6 +99,14 @@
                 }
             });
         });
+    </script>
+
+    <script type="text/javascript">
+        function redirectTo(pageName)
+        {
+            document.getElementById('hiddenPageName').value = pageName;
+            document.getElementById('hiddenForm').submit();
+        }
     </script>
 
 </body>

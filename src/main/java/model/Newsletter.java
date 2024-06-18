@@ -8,6 +8,11 @@ public class Newsletter
     private String email;
     private Timestamp data_Registrazione;
 
+    public Newsletter()
+    {
+
+    }
+
     public Newsletter(int ID, String email, Timestamp data_Registrazione)
     {
         this.ID = ID;

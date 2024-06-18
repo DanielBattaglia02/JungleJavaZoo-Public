@@ -6,18 +6,14 @@ public class Animale
 {
     private int ID;
     private String nome;
-    private String specie;
     private String note;
     private Timestamp data_Registrazione;
     private int IDhabitat;
     private String nomeHabitat;
     private int IDspecie;
     private String nomeSpecie;
-    private int IDtipologia_Habitat;
-    private String nomeTipologiaHabitat;
 
-    public Animale(int ID, String nome, String note, Timestamp data_Registrazione, int IDhabitat, String nomeHabitat, int IDspecie, String nomeSpecie, int IDtipologia_Habitat, String nomeTipologiaHabitat)
-    {
+    public Animale(int ID, String nome, String note, Timestamp data_Registrazione, int IDhabitat, String nomeHabitat, int IDspecie, String nomeSpecie) {
         this.ID = ID;
         this.nome = nome;
         this.note = note;
@@ -26,8 +22,6 @@ public class Animale
         this.nomeHabitat = nomeHabitat;
         this.IDspecie = IDspecie;
         this.nomeSpecie = nomeSpecie;
-        this.IDtipologia_Habitat = IDtipologia_Habitat;
-        this.nomeTipologiaHabitat = nomeTipologiaHabitat;
     }
 
     public int getID() {
@@ -92,21 +86,5 @@ public class Animale
 
     public void setNomeSpecie(String nomeSpecie) {
         this.nomeSpecie = nomeSpecie;
-    }
-
-    public int getIDtipologia_Habitat() {
-        return IDtipologia_Habitat;
-    }
-
-    public void setIDtipologia_Habitat(int IDtipologia_Habitat) {
-        this.IDtipologia_Habitat = IDtipologia_Habitat;
-    }
-
-    public String getNomeTipologiaHabitat() {
-        return nomeTipologiaHabitat;
-    }
-
-    public void setNomeTipologiaHabitat(String nomeTipologiaHabitat) {
-        this.nomeTipologiaHabitat = nomeTipologiaHabitat;
     }
 }

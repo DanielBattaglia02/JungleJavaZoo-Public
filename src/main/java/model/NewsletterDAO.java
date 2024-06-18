@@ -197,4 +197,43 @@ public class NewsletterDAO
 
         return result;
     }
+
+    public boolean controllaEmail(String email)
+    {
+        boolean flag = false;
+
+        String query = "SELECT * FROM newsletter WHERE email = ?";
+
+        try
+        {
+            PreparedStatement statement = connessione.getConnection().prepareStatement(query);
+            statement.setString(1,email);
+            ResultSet rs = statement.executeQuery();
+
+            if(rs.next())
+            {
+                flag = true;
+            }
+        }
+        catch (SQLException e)
+        {
+            throw new RuntimeException(e);
+        }
+        finally
+        {
+            if(connessione != null)
+            {
+                try
+                {
+                    connessione.closeConnection();
+                }
+                catch (SQLException e)
+                {
+                    throw new RuntimeException(e);
+                }
+            }
+        }
+
+        return flag;
+    }
 }
