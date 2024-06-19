@@ -30,6 +30,7 @@ public class SpecieDAO {
 
                 Specie specie = new Specie(ID, nome, dataRegistrazione);
                 specieList.add(specie);
+                //prova
             }
         }
         catch (SQLException e)
