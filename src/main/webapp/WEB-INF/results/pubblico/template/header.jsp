@@ -36,7 +36,7 @@
                             <li><a href="">HABITAT</a></li>
                         </ul>
                     </li>
-                    <li><a href="">TARIFFE</a></li>
+                    <li><a onclick="redirectTo('tariffe')">TARIFFE</a></li>
                     <li><a onclick="redirectTo('contattaci')">CONTATTACI</a></li>
                     <li><a href="">ACQUISTA IL TUO BIGLIETTO</a></li>
                 </ul>
