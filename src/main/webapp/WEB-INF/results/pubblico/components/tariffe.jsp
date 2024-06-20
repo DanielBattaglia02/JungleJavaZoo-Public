@@ -35,5 +35,8 @@
         <button class="shopping-button" onclick="">Vai alla Pagina di Shopping</button>
     </div>
 </div>
+<div class="note">
+    <p>*Nota: I biglietti saranno nominativi e non rimborsabili in seguito all'acquisto</p>
+</div>
 </body>
 </html>

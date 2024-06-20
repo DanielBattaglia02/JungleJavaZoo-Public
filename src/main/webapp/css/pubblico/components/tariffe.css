@@ -7,7 +7,7 @@ body {
 
 .container {
     width: 90%;
-    margin: 50px auto;
+    margin: 5px auto;
     background: #f6e7d5;
     padding: 20px;
     text-align: center;
@@ -81,3 +81,20 @@ table tr:hover {
 .shopping-button:hover {
     background-color: #d28901;
 }
+
+.note {
+    margin: 20px;
+    bottom: 20px;
+    left: 20px;
+    background-color: #f6e7d5;
+    color: #16873c;
+    padding: 25px;
+    border-radius: 5px;
+    width: 80%;
+    text-align: left;
+    font-size: 20px;
+    font-weight: bold;
+    font-family: "Roboto Light", serif;
+}
+
+

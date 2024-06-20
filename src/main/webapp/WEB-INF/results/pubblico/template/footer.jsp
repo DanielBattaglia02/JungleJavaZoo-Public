@@ -35,10 +35,10 @@
             <div class="box">
                 <div class="tipo">PAGINE</div>
                 <a  onclick="redirectTo('contattaci')">Home</a>
-                <a href="">Chi siamo</a>
+                <a  onclick="redirectTo('chiSiamo')">Chi siamo</a>
                 <a href="">Animali</a>
                 <a href="">Habitat</a>
-                <a href="">Tariffe</a>
+                <a  onclick="redirectTo('tariffe')">Tariffe</a>
                 <a onclick="redirectTo('contattaci')">Contattaci</a>
             </div>
             <div class="box">

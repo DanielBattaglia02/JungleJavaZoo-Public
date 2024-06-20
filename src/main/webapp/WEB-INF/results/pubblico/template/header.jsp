@@ -27,7 +27,7 @@
             <navbar class="menu1">
                 <ul>
                     <li><a onclick="redirectTo('home')">HOME</a></li>
-                    <li><a href="">CHI SIAMO</a></li>
+                    <li><a onclick="redirectTo('chiSiamo')">CHI SIAMO</a></li>
                     <li class="dropdown">
                         <a class="dropbtn">SCOPRI IL PARCO<span class="arrow">&#9662;</span></a>
                         <!-- Tendina sotto "Scopri il parco" -->
