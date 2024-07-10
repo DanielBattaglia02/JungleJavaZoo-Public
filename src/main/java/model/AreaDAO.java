@@ -65,7 +65,7 @@ public class AreaDAO
 
         try
         {
-            String query = "DELETE FROM animale WHERE IDhabitat IN (select IDhabitat FROM habitat WHERE IDarea =?)";
+            String query = "DELETE FROM animale WHERE IDhabitat IN (select ID FROM habitat WHERE IDarea =?)";
 
             PreparedStatement statement = connessione.getConnection().prepareStatement(query);
             statement.setInt(1, id);
@@ -184,6 +184,51 @@ public class AreaDAO
         catch (SQLException e)
         {
             throw new RuntimeException(e);
+        }
+
+        return result;
+    }
+
+    public String inserisciNuovo(String nome, String note)
+    {
+        String result = null;
+
+        try
+        {
+            String query = "INSERT INTO area(nome, note) VALUES (?, ?)";
+
+            PreparedStatement statement = connessione.getConnection().prepareStatement(query);
+            statement.setString(1, nome);
+            statement.setString(2, note);
+            int rowsAffected = statement.executeUpdate();
+
+            if (rowsAffected > 0)
+            {
+                result = "4";   //inserimento avvenuto con successo
+            }
+            else
+            {
+                result = "5";   //problemi nell'inserimento
+            }
+
+        }
+        catch (SQLException e)
+        {
+            throw new RuntimeException(e);
+        }
+        finally
+        {
+            if (connessione != null)
+            {
+                try
+                {
+                    connessione.closeConnection();
+                }
+                catch (SQLException e)
+                {
+                    throw new RuntimeException(e);
+                }
+            }
         }
 
         return result;

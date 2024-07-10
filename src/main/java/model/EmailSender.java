@@ -21,7 +21,7 @@ import javax.mail.internet.*;
 come componente della pagina*/
 public class EmailSender
 {
-    /*credenziali dell'email da cui si vuole inoltrare*/
+        /*credenziali dell'email da cui si vuole inoltrare*/
     final String username = "jokerbatt37@gmail.com";
     final String password = "hwgp fvdk bglo ouxt";
 
@@ -34,14 +34,14 @@ public class EmailSender
         props.put("mail.smtp.host", "smtp.gmail.com");
         props.put("mail.smtp.port", "587");
 
-        /*verifica le credenziali di autenticazione dell'email mittente*/
+            /*verifica le credenziali di autenticazione dell'email mittente*/
         Session session = Session.getInstance(props, new javax.mail.Authenticator() {
             protected PasswordAuthentication getPasswordAuthentication() {
                 return new PasswordAuthentication(username, password);
             }
         });
 
-        //lista delle email destinatarie
+            //lista delle email destinatarie
         NewsletterDAO newsletterDAO = new NewsletterDAO();
         List<String> listaEmail = newsletterDAO.visualizzaTutteEmail();
 
@@ -49,18 +49,18 @@ public class EmailSender
         {
             for (String email : listaEmail)
             {
-                // Creazione del messaggio email per ogni destinatario
+                    // Creazione del messaggio email per ogni destinatario
                 Message message = new MimeMessage(session);
                 message.setFrom(new InternetAddress(username, "JungleJavaZoo")); // Mittente
                 message.setRecipient(Message.RecipientType.TO, new InternetAddress(email)); // Destinatario
                 message.setSubject(titolo); // Oggetto
 
-                /*Leggi il contenuto del file CSS*/
+                    /*Leggi il contenuto del file CSS*/
                 ServletContext servletContext = request.getServletContext();
                 String cssPath = servletContext.getRealPath("/css/admin/components/newsletterStyle.css");
                 String cssContent = new String(Files.readAllBytes(Paths.get(cssPath)));
 
-                /*Allegare l'immagine del logo*/
+                    /*Allegare l'immagine del logo*/
                 MimeBodyPart imagePart = new MimeBodyPart();
                 String imagePath = servletContext.getRealPath("/img/aziendale/logo.png");
                 DataSource fds = new FileDataSource(imagePath);
@@ -68,7 +68,7 @@ public class EmailSender
                 imagePart.setFileName("Logo");
                 imagePart.setHeader("Content-ID", "<image1>");
 
-                /*Allegare l'immagine specifica*/
+                    /*Allegare l'immagine specifica*/
                 MimeBodyPart imagePart2 = new MimeBodyPart();
                 String imagePath2 = servletContext.getRealPath("/img/newsletter/" + fileName);
                 DataSource fds2 = new FileDataSource(imagePath2);
@@ -86,26 +86,22 @@ public class EmailSender
                         "<img class=\"img2\" src=\"cid:image2\">" +
                         "<p>" + descrizione + "</p>" +
                         "<hr>" +
-                        "<form action=\"\" method=\"post\" target=\"_blank\">" +
-                        "<input type=\"hidden\" name=\"email\" value=\"email\">" +
-                        "<input type=\"submit\" value=\"Annulla iscrizione\">" +
-                        "<form>" +
                         "</div>" +
                         "</div>" +
                         "</body></html>";
 
                 messageBodyPart.setContent(htmlText, "text/html");
 
-                /*assegnazione delle due immaggini e del testo html al corpo del messaggio*/
+                    /*assegnazione delle due immaggini e del testo html al corpo del messaggio*/
                 Multipart multipart = new MimeMultipart();
                 multipart.addBodyPart(messageBodyPart);
                 multipart.addBodyPart(imagePart);
                 multipart.addBodyPart(imagePart2);
 
-                //Impostare il contenuto del messaggio
+                    //Impostare il contenuto del messaggio
                 message.setContent(multipart);
 
-                //Inoltro dell'email per il destinatario corrente
+                    //Inoltro dell'email per il destinatario corrente
                 Transport.send(message);
             }
         }
@@ -142,12 +138,12 @@ public class EmailSender
             message.setRecipient(Message.RecipientType.TO, new InternetAddress(email)); // Destinatario
             message.setSubject("Benveuto nella nostra community"); // Oggetto
 
-            /*Leggi il contenuto del file CSS*/
+                /*Leggi il contenuto del file CSS*/
             ServletContext servletContext = request.getServletContext();
             String cssPath = servletContext.getRealPath("/css/admin/components/newsletterStyle.css");
             String cssContent = new String(Files.readAllBytes(Paths.get(cssPath)));
 
-            /*Allegare l'immagine del logo*/
+                /*Allegare l'immagine del logo*/
             MimeBodyPart imagePart = new MimeBodyPart();
             String imagePath = servletContext.getRealPath("/img/aziendale/logo.png");
             DataSource fds = new FileDataSource(imagePath);
@@ -155,7 +151,7 @@ public class EmailSender
             imagePart.setFileName("Logo");
             imagePart.setHeader("Content-ID", "<image1>");
 
-            /*Allegare l'immagine specifica*/
+                /*Allegare l'immagine specifica*/
             MimeBodyPart imagePart2 = new MimeBodyPart();
             String imagePath2 = servletContext.getRealPath("/img/aziendale/newsBenvenuto.jpg");
             DataSource fds2 = new FileDataSource(imagePath2);
@@ -163,36 +159,32 @@ public class EmailSender
             imagePart2.setFileName("Newsletter");
             imagePart2.setHeader("Content-ID", "<image2>");
 
-            /*Creazione del corpo del messaggio in formato HTML con il CSS incorporato*/
+                /*Creazione del corpo del messaggio in formato HTML con il CSS incorporato*/
             MimeBodyPart messageBodyPart = new MimeBodyPart();
             String htmlText = "<html><head><style>" + cssContent + "</style></head><body>" +
-                    "<div class=\"main-container\">" +
-                    "<img class=\"img1\" src=\"cid:image1\">" +
-                    "<div class=\"main\">" +
-                    "<h1>" + titolo + "</h1>" +
-                    "<img class=\"img2\" src=\"cid:image2\">" +
-                    "<p>" + descrizione + "</p>" +
-                    "<hr>" +
-                    "<form action=\"\" method=\"post\" target=\"_blank\">" +
-                    "<input type=\"hidden\" name=\"email\" value=\"email\">" +
-                    "<input type=\"submit\" value=\"Annulla iscrizione\">" +
-                    "<form>" +
-                    "</div>" +
-                    "</div>" +
-                    "</body></html>";
+                        "<div class=\"main-container\">" +
+                            "<img class=\"img1\" src=\"cid:image1\">" +
+                            "<div class=\"main\">" +
+                                "<h1>" + titolo + "</h1>" +
+                                "<img class=\"img2\" src=\"cid:image2\">" +
+                                "<p>" + descrizione + "</p>" +
+                                "<hr>" +
+                            "</div>" +
+                        "</div>" +
+                        "</body></html>";
 
             messageBodyPart.setContent(htmlText, "text/html");
 
-            /*assegnazione delle due immaggini e del testo html al corpo del messaggio*/
+                /*assegnazione delle due immaggini e del testo html al corpo del messaggio*/
             Multipart multipart = new MimeMultipart();
             multipart.addBodyPart(messageBodyPart);
             multipart.addBodyPart(imagePart);
             multipart.addBodyPart(imagePart2);
 
-            //Impostare il contenuto del messaggio
+                //Impostare il contenuto del messaggio
             message.setContent(multipart);
 
-            //Inoltro dell'email per il destinatario corrente
+                //Inoltro dell'email per il destinatario corrente
             Transport.send(message);
         }
         catch (IOException | MessagingException e)
@@ -249,7 +241,6 @@ public class EmailSender
                     "<h1>" + title + "</h1>" +
                     "<p>" + description + "</p>" +
                     "<hr>" +
-                    "<a href=\"\">Unsubscribe</a>" +
                     "</div>" +
                     "</div>" +
                     "</body></html>";

@@ -5,6 +5,7 @@ import java.sql.Timestamp;
 public class Animale
 {
     private int ID;
+    private String img;
     private String nome;
     private String note;
     private Timestamp data_Registrazione;
@@ -13,8 +14,9 @@ public class Animale
     private int IDspecie;
     private String nomeSpecie;
 
-    public Animale(int ID, String nome, String note, Timestamp data_Registrazione, int IDhabitat, String nomeHabitat, int IDspecie, String nomeSpecie) {
+    public Animale(int ID, String img, String nome, String note, Timestamp data_Registrazione, int IDhabitat, String nomeHabitat, int IDspecie, String nomeSpecie) {
         this.ID = ID;
+        this.img = img;
         this.nome = nome;
         this.note = note;
         this.data_Registrazione = data_Registrazione;
@@ -30,6 +32,14 @@ public class Animale
 
     public void setID(int ID) {
         this.ID = ID;
+    }
+
+    public String getImg() {
+        return img;
+    }
+
+    public void setImg(String img) {
+        this.img = img;
     }
 
     public String getNome() {

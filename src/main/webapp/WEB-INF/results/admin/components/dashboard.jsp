@@ -137,7 +137,7 @@
         function visualizzaAree() {
             document.getElementById('aree').submit();
         }
-        function visualizzaStrutture() {
+        function visualizzaHabitat() {
             document.getElementById('habitat').submit();
         }
     </script>

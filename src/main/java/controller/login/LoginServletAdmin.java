@@ -6,7 +6,9 @@ import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.HttpSession;
+import model.AdminDAO;
 import model.Connessione;
+import model.UtenteDAO;
 
 import java.io.IOException;
 import java.sql.PreparedStatement;
@@ -33,22 +35,27 @@ public class LoginServletAdmin extends HttpServlet
             Statement.setString(2, pass);
             ResultSet resultSet = Statement.executeQuery();
 
-                /*se trova una corrispondenza, crea ed assegna una sessione*/
+            /*se trova una corrispondenza, crea ed assegna una sessione*/
             if (resultSet.next())
             {
                 HttpSession session = request.getSession();
 
-                int userId = resultSet.getInt("id");
+                synchronized (session)
+                {
+                    int userId = resultSet.getInt("id");
+                    AdminDAO adminDAO = new AdminDAO();
+                    adminDAO.modificaDataUltimoAccesso(userId);
 
-                session.setAttribute("ID", userId);
-                session.setAttribute("username", username);
-                session.setAttribute("ruolo", "admin");
+                    session.setAttribute("ID", userId);
+                    session.setAttribute("username", username);
+                    session.setAttribute("ruolo", "admin");
 
-                response.sendRedirect("visualizza-servlet-admin?pageName=dashboard");
+                    response.sendRedirect("visualizza-servlet-admin?pageName=dashboard");
+                }
             }
             else
             {
-                response.sendRedirect("admin00/login.jsp?error=1");
+                response.sendRedirect("admin00/index.jsp?error=1");
             }
         }
         catch (SQLException e)

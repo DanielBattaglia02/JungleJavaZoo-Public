@@ -33,7 +33,7 @@
                 </div>
                 <!-- Form nascosto -->
                 <form id="utenteIscritto" action="visualizza-servlet-admin" method="post" style="display:none;">
-                    <input type="hidden" name="pageName" value="utenteIscritto">
+                    <input type="hidden" name="pageName" value="utenteRegistrato">
                 </form>
 
                 <div class="colonna">

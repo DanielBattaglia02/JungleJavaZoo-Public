@@ -1,27 +1,7 @@
-.titolo{
-    font-size: 30px;
-    height: 40px;
-    padding: 5px 10px;
-}
-
-.titolo2{
-    width: auto;
-    font-size: 15px;
-    font-weight: normal;
-    padding: 0 10px;
-    cursor: pointer;
-    margin-bottom: 25px;
-}
-
-.titolo2:hover{
-    opacity: 0.4;
-}
-
-/*************************************************************************/
-
 form {
     display: flex;
     flex-direction: column;
+    clear: both;
 }
 
 label {

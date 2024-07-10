@@ -1,0 +1,89 @@
+table{
+    width: 70%;
+    margin-bottom: 1%;
+}
+
+/************************************************************************/
+
+.carrello1, .carrello2{
+    border: 1px solid black; !important;
+    border-collapse: collapse; !important;
+    margin-top: 1%; !important;
+}
+
+.carrello1 th, td, .carrello2 th, td {
+    border: 1px solid black; !important;
+    border-collapse: collapse; !important;
+    padding: 5px; !important;
+    border-bottom: 1px solid #ddd; !important;
+    font-family: arial; !important;
+}
+
+.carrello1 .bottone, .carrello2 .bottone{
+    padding: 7px; !important;
+    border: 1px solid black; !important;
+    float: left; !important;
+    width: 100%; !important;
+    cursor: pointer; !important;
+}
+
+.carrello1 .bottone:hover, .carrello2 .bottone:hover{
+    background-color: #d28901; !important;
+    color: white; !important;
+}
+
+.carrello1{
+    width: 50%; !important;
+}
+
+.carrello2{
+    width: 50%; !important;
+}
+
+/*******************************************************************************/
+
+.container-biglietti{
+    float: left;
+}
+
+.container-biglietti2{
+    float: left;
+    width: 100%;
+    padding: 20px 0;
+}
+
+.biglietto{
+    background-color: #f4f4f4;
+    margin-top: 2%;
+    margin-right: 10px;
+    float: left;
+    text-align: center;
+    border: 1px solid black;
+}
+
+.biglietto .titolo{
+    padding: 20px;
+    font-size: 20px;
+    display: block;
+}
+
+.biglietto .container-gestione-quantita{
+    padding: 12px;
+    font-size: 15px;
+    display: block;
+}
+
+.biglietto input[type="text"]{
+    text-align: center;
+    width: 40px;
+    padding: 10px;
+}
+
+/*******************************************************/
+
+.titolo3{
+    width: auto;
+    font-size: 14px;
+    font-weight: normal;
+    padding: 0 10px;
+}

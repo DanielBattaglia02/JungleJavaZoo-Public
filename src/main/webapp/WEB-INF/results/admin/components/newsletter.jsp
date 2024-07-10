@@ -73,14 +73,13 @@
 
             <div class="titolo">GESTIONE NEWSLETTER</div>
 
-            <div class="inserimento">
-                <form action="visualizza-servlet-admin?pageName=inserisciNewsletter" method="post">
-                    <input type="hidden">
-                    <input type="submit" value="Aggiungi e-mail">
-                </form>
-            </div>
-
             <div class="contenitore">
+                <div class="inserimento">
+                    <form action="visualizza-servlet-admin?pageName=inserisciNewsletter" method="post">
+                        <input type="hidden">
+                        <input type="submit" value="Aggiungi e-mail">
+                    </form>
+                </div>
                 <div class="inserimento">
                     <form action="visualizza-servlet-admin?pageName=newsletterInoltrata" method="post">
                         <input type="hidden">

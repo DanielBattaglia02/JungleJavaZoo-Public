@@ -65,18 +65,18 @@
 
             <div class="titolo">NEWSLETTER INVIATE AGLI UTENTI</div>
 
+            <div class="titolo2" onclick="tornaIndietro()">TORNA INDIETRO</div>
+            <!-- form nascosto -->
+            <form action="visualizza-servlet-admin" method="post" id="tornaIndietro" style="display:none;">
+                <input type="hidden" name="pageName" value="newsletter">
+            </form>
+
             <div class="inserimento">
                 <form action="visualizza-servlet-admin?pageName=creazioneNewsletter" method="post">
                     <input type="hidden">
                     <input type="submit" value="Crea nuova newsletter">
                 </form>
             </div>
-
-            <div class="titolo2" onclick="tornaIndietro()">TORNA INDIETRO</div>
-            <!-- form nascosto -->
-            <form action="visualizza-servlet-admin" method="post" id="tornaIndietro" style="display:none;">
-                <input type="hidden" name="pageName" value="newsletter">
-            </form>
 
             <!----------------------------------------------------------------------------->
 
@@ -93,7 +93,7 @@
                     <tr>
                         <td>${news.ID}</td>
                         <td>${news.titolo}</td>
-                        <td><img src="${pageContext.request.contextPath}/img/newsletter/${news.img}"></td>
+                        <td style="text-align: center"><a href="${pageContext.request.contextPath}/img/newsletter/${news.img}" target="_blank"><img class="imgInterna" src="${pageContext.request.contextPath}/img/newsletter/${news.img}"></a></td>
                         <td>${news.descrizione}</td>
                         <td>${news.data_Registrazione}</td>
 

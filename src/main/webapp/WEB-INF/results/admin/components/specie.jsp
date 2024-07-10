@@ -1,12 +1,9 @@
-<%--
-  Created by IntelliJ IDEA.
-  User: 2joke
-  Date: 21/05/2024
-  Time: 20:45
-  To change this template use File | Settings | File Templates.
---%>
 <%@ page contentType="text/html;charset=UTF-8" language="java" %>
 <%@ taglib uri="http://java.sun.com/jsp/jstl/core" prefix="c" %>
+
+<%
+    String message = (String) request.getAttribute("message");
+%>
 
 <html>
 <head>
@@ -21,11 +18,65 @@
     <div class="main-container">
         <div class="main">
 
+            <%
+                if(message!=null)
+                {
+                    if(message.equals("0"))
+                    {
+            %>
+
+            <div class="corretto">Eliminazione avvenuta con successo!</div>
+
+            <%
+                    }
+                    else if(message.equals("1"))
+                    {
+            %>
+
+            <div class="sbagliato">Errore nell'eliminazione!</div>
+
+            <%
+                    }
+                    else if(message.equals("2"))
+                    {
+            %>
+
+            <div class="corretto">Aggiornamento avvenuto con successo!</div>
+
+            <%
+                    }
+                    else if(message.equals("3"))
+                    {
+            %>
+
+            <div class="sbagliato">Errore nell'aggiornamento!</div>
+
+            <%
+                    }
+                    else if(message.equals("4"))
+                    {
+            %>
+
+            <div class="corretto">Inserimento avvenuto con successo!</div>
+
+            <%
+                    }
+                    else if(message.equals("5"))
+                    {
+            %>
+
+            <div class="sbagliato">Errore nell'inserimento!</div>
+
+            <%
+                    }
+                }
+            %>
+
             <div class="titolo">GESTIONE SPECIE</div>
 
             <div class="inserimento">
-                <form action="">
-                    <input type="hidden">
+                <form action="visualizza-servlet-admin">
+                    <input type="hidden" name="pageName" value="inserisciSpecie">
                     <input type="submit" value="Inserisci nuova specie">
                 </form>
             </div>
@@ -43,16 +94,18 @@
                         <td>${specie.nome}</td>
                         <td>${specie.data_Registrazione}</td>
 
-                        <form action="" method="post">
+                        <form action="visualizza-servlet-admin" method="post">
                             <td>
                                 <input type="hidden" name="ID" value="${specie.ID}">
+                                <input type="hidden" name="pageName" value="modificaSpecie">
                                 <input class="bottone" type="submit" value="Modifica">
                             </td>
                         </form>
 
-                        <form action="" method="post">
+                        <form action="elimina-servlet-admin" method="post">
                             <td>
                                 <input type="hidden" name="ID" value="${specie.ID}">
+                                <input type="hidden" name="pageName" value="specie">
                                 <input class="bottone" type="submit" value="Elimina">
                             </td>
                         </form>

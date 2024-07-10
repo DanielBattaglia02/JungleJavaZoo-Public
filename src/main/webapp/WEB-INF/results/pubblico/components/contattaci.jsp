@@ -10,7 +10,7 @@
 </head>
 <body>
 
-    <h2>MODULO DI CONTATTO</h2>
+    <h1>MODULO DI CONTATTO</h1>
     <div class="container">
         <form action="visualizza-servlet-pubblico" method="post">
             <input type="hidden" name="pageName" value="invioContatto">

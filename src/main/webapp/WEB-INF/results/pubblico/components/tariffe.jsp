@@ -10,33 +10,39 @@
     <title>Tariffe</title>
     <link rel="stylesheet" href="${pageContext.request.contextPath}/css/pubblico/components/tariffe.css" type="text/css">
 </head>
+
 <body>
-<div class="container">
-    <h1 class="table-title">Tariffe</h1>
-    <table>
-        <thead>
-        <tr>
-            <th>Biglietto</th>
-            <th>Tariffa</th>
-            <th>Note</th>
-        </tr>
-        </thead>
-        <tbody>
-        <c:forEach var="biglietto" items="${applicationScope.biglietti}" varStatus="loop">
+    <div class="container">
+        <h1>TARIFFE</h1>
+
+        <table>
+            <thead>
             <tr>
-                <td><span class="bold-orange-text"><c:out value="${biglietto.tipo}"/></span></td>
-                <td><c:out value="${biglietto.tariffa}"/></td>
-                <td><c:out value="${biglietto.note}"/></td>
+                <th>Biglietto</th>
+                <th>Prezzo(euro)</th>
+                <th>Dettagli</th>
             </tr>
-        </c:forEach>
-        </tbody>
-    </table>
-    <div class="button-container">
-        <button class="shopping-button" onclick="">Vai alla Pagina di Shopping</button>
+            </thead>
+            <tbody>
+            <c:forEach var="biglietto" items="${biglietti}">
+                <tr>
+                    <td>${biglietto.tipo}</td>
+                    <td>${biglietto.tariffa}</td>
+                    <td>${biglietto.note}</td>
+                </tr>
+            </c:forEach>
+            </tbody>
+        </table>
+
+        <div class="note">
+            <p>*Nota: I biglietti non saranno rimborsabili in seguito all'acquisto</p>
+        </div>
+
+        <div class="button-container">
+            <button class="shopping-button" onclick="">Raggiungi lo store per l'acquisto dei biglietti</button>
+        </div>
+
     </div>
-</div>
-<div class="note">
-    <p>*Nota: I biglietti saranno nominativi e non rimborsabili in seguito all'acquisto</p>
-</div>
+
 </body>
 </html>

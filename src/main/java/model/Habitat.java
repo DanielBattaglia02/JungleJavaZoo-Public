@@ -6,10 +6,8 @@ import java.sql.Timestamp;
 public class Habitat
 {
     private int ID;
-    private String stato;
-    private String tipo;
+    private String img;
     private String nome;
-    private String specie;
     private String descrizione;
     private int numMaxAnimali;
     private String note;
@@ -18,13 +16,11 @@ public class Habitat
     private String nomeArea;
     private int IDspecie;
     private String nomeSpecie;
-    private int IDtipologia_Habitat;
-    private String nomeTipologiaHabitat;
+    private int num_Animali;
 
-    public Habitat(int ID, String stato, String nome, String descrizione, int numMaxAnimali, String note, Timestamp data_Registrazione, int IDarea, String nomeArea, int IDspecie, String nomeSpecie, int IDtipologia_Habitat, String nomeTipologiaHabitat)
-    {
+    public Habitat(int ID, String img, String nome, String descrizione, int numMaxAnimali, String note, Timestamp data_Registrazione, int IDarea, String nomeArea, int IDspecie, String nomeSpecie, int num_Animali) {
         this.ID = ID;
-        this.stato = stato;
+        this.img = img;
         this.nome = nome;
         this.descrizione = descrizione;
         this.numMaxAnimali = numMaxAnimali;
@@ -34,8 +30,7 @@ public class Habitat
         this.nomeArea = nomeArea;
         this.IDspecie = IDspecie;
         this.nomeSpecie = nomeSpecie;
-        this.IDtipologia_Habitat = IDtipologia_Habitat;
-        this.nomeTipologiaHabitat = nomeTipologiaHabitat;
+        this.num_Animali = num_Animali;
     }
 
     public int getID() {
@@ -46,12 +41,12 @@ public class Habitat
         this.ID = ID;
     }
 
-    public String getStato() {
-        return stato;
+    public String getImg() {
+        return img;
     }
 
-    public void setStato(String stato) {
-        this.stato = stato;
+    public void setImg(String img) {
+        this.img = img;
     }
 
     public String getNome() {
@@ -126,19 +121,11 @@ public class Habitat
         this.nomeSpecie = nomeSpecie;
     }
 
-    public int getIDtipologia_Habitat() {
-        return IDtipologia_Habitat;
+    public int getNum_Animali() {
+        return num_Animali;
     }
 
-    public void setIDtipologia_Habitat(int IDtipologia_Habitat) {
-        this.IDtipologia_Habitat = IDtipologia_Habitat;
-    }
-
-    public String getNomeTipologiaHabitat() {
-        return nomeTipologiaHabitat;
-    }
-
-    public void setNomeTipologiaHabitat(String nomeTipologiaHabitat) {
-        this.nomeTipologiaHabitat = nomeTipologiaHabitat;
+    public void setNum_Animali(int num_Animali) {
+        this.num_Animali = num_Animali;
     }
 }

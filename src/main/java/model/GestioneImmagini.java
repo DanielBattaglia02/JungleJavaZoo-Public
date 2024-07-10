@@ -15,13 +15,13 @@ public class GestioneImmagini
 {
         /*un file(immagine) inviato in una richiesta tramite input type=file
         viene convertito e memorizzato nell'apposita cartella*/
-    public String memorizzazioneImmagine(Part filePart, HttpServletRequest request)
+    public String memorizzazioneImmagine(Part filePart, HttpServletRequest request, String path)
     {
         // Ottieni il nome del file
         String fileName = Paths.get(filePart.getSubmittedFileName()).getFileName().toString();
 
         ServletContext servletContext = request.getServletContext();
-        String uploadPath = servletContext.getRealPath("/img/newsletter");
+        String uploadPath = servletContext.getRealPath(path);
 
         // Crea la directory se non esiste
         File uploadDir = new File(uploadPath);

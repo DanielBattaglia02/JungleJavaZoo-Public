@@ -12,10 +12,11 @@ public class Utente
     private String email;
     private String username;
     private Date data_Di_Nascita;
+    private int IDcarrello;
     private Timestamp data_Registrazione;
     private Timestamp data_Ultimo_Accesso;
 
-    public Utente(int ID, String nome, String cognome, String sesso, String email, String username, Date data_Di_Nascita, Timestamp data_Registrazione, Timestamp data_Ultimo_Accesso)
+    public Utente(int ID, String nome, String cognome, String sesso, String email, String username, Date data_Di_Nascita, int IDcarrello, Timestamp data_Registrazione, Timestamp data_Ultimo_Accesso)
     {
         this.ID = ID;
         this.nome = nome;
@@ -24,6 +25,7 @@ public class Utente
         this.email = email;
         this.username = username;
         this.data_Di_Nascita = data_Di_Nascita;
+        this.IDcarrello = IDcarrello;
         this.data_Registrazione = data_Registrazione;
         this.data_Ultimo_Accesso = data_Ultimo_Accesso;
     }
@@ -82,6 +84,14 @@ public class Utente
 
     public void setData_Di_Nascita(Date data_Di_Nascita) {
         this.data_Di_Nascita = data_Di_Nascita;
+    }
+
+    public int getIDcarrello() {
+        return IDcarrello;
+    }
+
+    public void setIDcarrello(int IDcarrello) {
+        this.IDcarrello = IDcarrello;
     }
 
     public Timestamp getData_Registrazione() {

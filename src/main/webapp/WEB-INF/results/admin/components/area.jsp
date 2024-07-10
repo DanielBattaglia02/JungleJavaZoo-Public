@@ -1,12 +1,9 @@
-<%--
-  Created by IntelliJ IDEA.
-  User: 2joke
-  Date: 20/05/2024
-  Time: 13:18
-  To change this template use File | Settings | File Templates.
---%>
 <%@ page contentType="text/html;charset=UTF-8" language="java" %>
 <%@ taglib uri="http://java.sun.com/jsp/jstl/core" prefix="c" %>
+
+<%
+    String message = (String) request.getAttribute("message");
+%>
 
 <html>
 <head>
@@ -21,11 +18,65 @@
     <div class="main-container">
         <div class="main">
 
+            <%
+                if(message!=null)
+                {
+                    if(message.equals("0"))
+                    {
+            %>
+
+            <div class="corretto">Eliminazione avvenuta con successo!</div>
+
+            <%
+                    }
+                    else if(message.equals("1"))
+                    {
+            %>
+
+            <div class="sbagliato">Errore nell'eliminazione!</div>
+
+            <%
+                    }
+                    else if(message.equals("2"))
+                    {
+            %>
+
+            <div class="corretto">Aggiornamento dell'area avvenuto con successo!</div>
+
+            <%
+                    }
+                    else if(message.equals("3"))
+                    {
+            %>
+
+            <div class="sbagliato">Errore nell'aggiornamento!</div>
+
+            <%
+                    }
+                    else if(message.equals("4"))
+                    {
+            %>
+
+            <div class="corretto">Inserimento dell'area avvenuto con successo!</div>
+
+            <%
+                    }
+                    else if(message.equals("5"))
+                    {
+            %>
+
+            <div class="sbagliato">Errore nell'inserimento!</div>
+
+            <%
+                    }
+                }
+            %>
+
             <div class="titolo">GESTIONE AREE</div>
 
             <div class="inserimento">
-                <form action="">
-                    <input type="hidden">
+                <form action="visualizza-servlet-admin">
+                    <input type="hidden" name="pageName" value="inserisciArea">
                     <input type="submit" value="Inserisci nuova area">
                 </form>
             </div>
@@ -45,16 +96,18 @@
                         <td>${area.note}</td>
                         <td>${area.data_Registrazione}</td>
 
-                        <form action="" method="post">
+                        <form action="modifica-servlet-admin" method="post">
                             <td>
                                 <input type="hidden" name="ID" value="${area.ID}">
+                                <input type="hidden" name="pageName" value="modificaArea">
                                 <input class="bottone" type="submit" value="Modifica">
                             </td>
                         </form>
 
-                        <form action="" method="post">
+                        <form action="elimina-servlet-admin" method="post">
                             <td>
                                 <input type="hidden" name="ID" value="${area.ID}">
+                                <input type="hidden" name="pageName" value="area">
                                 <input class="bottone" type="submit" value="Elimina">
                             </td>
                         </form>

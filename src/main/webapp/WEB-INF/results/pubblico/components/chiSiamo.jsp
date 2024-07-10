@@ -6,22 +6,35 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 </head>
 <body>
-<div class="gallery-section">
-    <div class="gallery-item">
-        <div class="image"><img src="${pageContext.request.contextPath}/img/aziendale/newsBenvenuto.jpg" alt="Foto 1"></div>
-        <div class="description">Daniel Battaglia. Studente Informatico</div>
+
+    <div class="container">
+        <div class="logo-uni">
+            <img src="${pageContext.request.contextPath}/img/chiSiamo/unisa.png" alt="logo università">
+        </div>
+
+        <div class="gallery">
+            <div class="Daniel">
+                <div class="image">
+                    <img src="${pageContext.request.contextPath}/img/chiSiamo/Daniel.jpeg" alt="Foto 1">
+                    <div class="text-overlay1">Daniel Battaglia - 22 anni - studente del secondo anno della facoltà di informatica di Fisciano</div>
+                </div>
+            </div>
+
+            <div class="Francesco">
+                <div class="image">
+                    <img src="${pageContext.request.contextPath}/img/chiSiamo/Francesco.jpeg" alt="Foto 2">
+                    <div class="text-overlay2">Francesco Vaiano - 20 anni - studente del secondo anno della facoltà di informatica di Fisciano</div>
+                </div>
+            </div>
+
+            <div class="Mattia">
+                <div class="image">
+                    <img src="${pageContext.request.contextPath}/img/chiSiamo/Mattia.png" alt="Foto 3">
+                    <div class="text-overlay3">Mattia Sicignano - 21 anni - studente del secondo anno della facoltà di informatica di Fisciano</div>
+                </div>
+            </div>
+        </div>
     </div>
-    <div class="gallery-item">
-        <div class="image"><img src="${pageContext.request.contextPath}/img/aziendale/newsBenvenuto.jpg" alt="Foto 2"></div>
-        <div class="description">Francesco Vaiano. Studente Informatico</div>
-    </div>
-    <div class="gallery-item">
-        <div class="image"><img src="${pageContext.request.contextPath}/img/aziendale/newsBenvenuto.jpg" alt="Foto 3"></div>
-        <div class="description">Mattia Sicignano. Studente informatico</div>
-    </div>
-</div>
-<div class="general-description">
-    <p>Siamo un gruppo di ragazzi e colleghi nel proprio percorso di studi presso l'università degli studi di Salerno (Fisciano).<br>Questa pagina è frutto di un lungo lavoro per lo svolgimento di una task assegnataci dai professori.</p>
-</div>
+
 </body>
 </html>

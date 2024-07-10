@@ -91,6 +91,7 @@
 
 .menu1 li:hover, .menu2 li:hover{
     background-color: #d28901;
+    cursor: pointer;
 }
 
 /*********************************************************/

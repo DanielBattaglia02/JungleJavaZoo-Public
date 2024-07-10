@@ -8,6 +8,10 @@
 <%@ page contentType="text/html;charset=UTF-8" language="java" %>
 <%@ taglib uri="http://java.sun.com/jsp/jstl/core" prefix="c" %>
 
+<%
+    String message = (String) request.getAttribute("message");
+%>
+
 <html>
 <head>
 
@@ -21,11 +25,73 @@
     <div class="main-container">
         <div class="main">
 
+            <%
+                if(message!=null)
+                {
+                    if(message.equals("1"))
+                    {
+            %>
+
+            <div class="corretto">Eliminazione avvenuta con successo</div>
+
+            <%
+                    }
+                    else if(message.equals("2"))
+                    {
+            %>
+
+            <div class="sbagliato">Errore nell'eliminazione</div>
+
+            <%
+                    }
+                    else if(message.equals("3"))
+                    {
+            %>
+
+            <div class="sbagliato">Impossibile, biglietto presente in altre tabelle</div>
+
+            <%
+                    }
+                    else if(message.equals("4"))
+                    {
+            %>
+
+            <div class="corretto">Modifica avvenuta con successo</div>
+
+            <%
+                    }
+                    else if(message.equals("5"))
+                    {
+            %>
+
+            <div class="sbagliato">Errore nella modifica</div>
+
+            <%
+                    }
+                    else if(message.equals("6"))
+                    {
+            %>
+
+            <div class="corretto">Inserimento avvenuto con successo</div>
+
+            <%
+                    }
+                    else if(message.equals("7"))
+                    {
+            %>
+
+            <div class="sbagliato">Errore nell'inserimento</div>
+
+            <%
+                    }
+                }
+            %>
+
             <div class="titolo">GESTIONE BIGLIETTI</div>
 
             <div class="inserimento">
-                <form action="">
-                    <input type="hidden">
+                <form action="inserisci-servlet-admin" method="post">
+                    <input type="hidden" name="pageName" value="inserisciBiglietto">
                     <input type="submit" value="Inserisci nuovo biglietto">
                 </form>
             </div>
@@ -47,16 +113,18 @@
                         <td>${biglietto.note}</td>
                         <td>${biglietto.data_Registrazione}</td>
 
-                        <form action="" method="post">
+                        <form action="visualizza-servlet-admin" method="post">
                             <td>
                                 <input type="hidden" name="ID" value="${biglietto.ID}">
+                                <input type="hidden" name="pageName" value="modificaBiglietto">
                                 <input class="bottone" type="submit" value="Modifica">
                             </td>
                         </form>
 
-                        <form action="" method="post">
+                        <form action="elimina-servlet-admin" method="post">
                             <td>
                                 <input type="hidden" name="ID" value="${biglietto.ID}">
+                                <input type="hidden" name="pageName" value="biglietto">
                                 <input class="bottone" type="submit" value="Elimina">
                             </td>
                         </form>

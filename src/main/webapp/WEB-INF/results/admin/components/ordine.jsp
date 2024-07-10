@@ -1,16 +1,10 @@
-<%--
-  Created by IntelliJ IDEA.
-  User: 2joke
-  Date: 22/05/2024
-  Time: 01:01
-  To change this template use File | Settings | File Templates.
---%>
 <%@ page contentType="text/html;charset=UTF-8" language="java" %>
+<%@ taglib uri="http://java.sun.com/jsp/jstl/core" prefix="c" %>
 
 <html>
 <head>
 
-    <title>Gestione ordini</title>
+    <title>Lista ordini</title>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="${pageContext.request.contextPath}/css/admin/components/ordine.css" type="text/css">
 
@@ -20,48 +14,76 @@
     <div class="main-container">
         <div class="main">
 
-            <div class="titolo">GESTIONE ORDINI</div>
+            <div class="titolo">LISTA ORDINI</div>
 
-            <!-- riga1 ------------------------------------------------------------------------------->
-
-            <div class="row">
-
-                <div class="colonna">
-                    <div class="box" onclick="visualizzaOrdiniEffettuati()">
-                        <div class="titolo">ORDINI EFFETTUATI</div>
-                    </div>
-                </div>
-                <!-- Form nascosto -->
-                <form id="ordineEffettuato" action="visualizza-servlet-admin" method="post" style="display:none;">
-                    <input type="hidden" name="pageName" value="ordineEffettuato">
-                </form>
-
-                <div class="colonna">
-                    <div class="box" onclick="visualizzaOrdiniRimborsati()">
-                        <div class="titolo">ORDINI RIMBORSATI</div>
-                    </div>
-                </div>
-                <!-- Form nascosto -->
-                <form id="ordineRimborsato" action="visualizza-servlet-admin" method="post" style="display:none;">
-                    <input type="hidden" name="pageName" value="ordineRimborsato">
-                </form>
-
+            <div class="ricerca">
+                <!-- Aggiungi l'input per la ricerca -->
+                <input type="text" id="searchInput" onkeyup="searchOrdini()" placeholder="Cerca per nome...">
             </div>
+
+            <table id="ordiniTable">
+                <tr>
+                    <th align="left">ID</th>
+                    <th align="left">Codice</th>
+                    <th align="left">Costo totale</th>
+                    <th align="left">Username</th>
+                    <th align="left">Nome</th>
+                    <th align="left">Cognome</th>
+                    <th align="left">Note</th>
+                    <th align="left">Data Registrazione</th>
+                    <th colspan="1" align="center">Dettagli</th>
+                </tr>
+                <c:forEach var="ordine" items="${listaOrdini}">
+                    <tr>
+                        <td>${ordine.ID}</td>
+                        <td>${ordine.codice}</td>
+                        <td>${ordine.costo_Totale}</td>
+                        <td>${ordine.username}</td>
+                        <td>${ordine.nome_Utente}</td>
+                        <td>${ordine.cognome_Utente}</td>
+                        <td>${ordine.note}</td>
+                        <td>${ordine.data_Registrazione}</td>
+
+                        <form action="visualizza-servlet-admin" method="post">
+                            <td>
+                                <input type="hidden" name="pageName" value="dettagliOrdine">
+                                <input type="hidden" name="IDordine" value="${ordine.ID}">
+                                <input class="bottone" type="submit" value="Visualizza">
+                            </td>
+                        </form>
+
+                    </tr>
+                </c:forEach>
+            </table>
 
         </div>
     </div>
 
     <script>
+        function searchOrdini()
+        {
+            var input = document.getElementById('searchInput');
+            var filter = input.value.toUpperCase();
+            var table = document.getElementById('ordiniTable');
+            var rows = table.getElementsByTagName('tr');
 
-        /****************riga1**********************/
-
-        function visualizzaOrdiniEffettuati() {
-            document.getElementById('ordineEffettuato').submit();
+            for (var i = 0; i < rows.length; i++)
+            {
+                var usernameColumn = rows[i].getElementsByTagName('td')[4];
+                if (usernameColumn)
+                {
+                    var usernameValue = usernameColumn.textContent || usernameColumn.innerText;
+                    if (usernameValue.toUpperCase().indexOf(filter) > -1)
+                    {
+                        rows[i].style.display = '';
+                    }
+                    else
+                    {
+                        rows[i].style.display = 'none';
+                    }
+                }
+            }
         }
-        function visualizzaOrdiniRimborsati() {
-            document.getElementById('ordineRimborsato').submit();
-        }
-
     </script>
 
 </body>

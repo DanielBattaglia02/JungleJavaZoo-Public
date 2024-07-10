@@ -2,10 +2,8 @@
 
 <%
     String PageN = request.getParameter("pageName");
-    String message = (String) request.getAttribute("message");
-    request.setAttribute("message", message);
 %>
-
+<!DOCTYPE html>
 <html>
 <head>
 
@@ -18,9 +16,15 @@
 
         <!-- Header -->
     <div class="header">
+        <div class="hamburger">
+            <div class="bar"></div>
+            <div class="bar"></div>
+            <div class="bar"></div>
+        </div>
+
         <div class="boxScritta">
             <div class="scritta">
-                <img src="${pageContext.request.contextPath}/img/aziendale/scrittaLatoAdmin.png">
+                <a href="${pageContext.request.contextPath}/visualizza-servlet-admin?pageName=dashboard"><img src="${pageContext.request.contextPath}/img/aziendale/scrittaLatoAdmin.png"></a>
             </div>
         </div>
 
@@ -36,19 +40,42 @@
         <div class="verticalNav">
             <ul>
                 <li><a href="${pageContext.request.contextPath}/visualizza-servlet-admin?pageName=dashboard">DASHBOARD</a></li>
-                <li><a href="${pageContext.request.contextPath}/statistiche-servlet">STATISTICHE</a></li>
-                <li><a href="${pageContext.request.contextPath}/visualizza-servlet-admin?pageName=editprofile">EDIT PROFILE</a></li>
-                <li><a href="${pageContext.request.contextPath}/logout-servlet-admin">LOGOUT</a></li>
+                <li><a href="${pageContext.request.contextPath}/visualizza-servlet-admin?pageName=editProfile">EDIT PROFILE</a></li>
+                <li><a onclick="confirmLogout(event)">LOGOUT</a></li>
             </ul>
         </div>
         <div class="logo">
-            <img src="${pageContext.request.contextPath}/img/aziendale/logo.png">
+            <a href="${pageContext.request.contextPath}/visualizza-servlet-admin?pageName=dashboard"><img src="${pageContext.request.contextPath}/img/aziendale/logo.png"></a>
         </div>
     </div>
 
     <%@ page import="jakarta.servlet.RequestDispatcher" %>
     <% RequestDispatcher dispatcher = request.getRequestDispatcher("components/" + PageN + ".jsp"); %>
     <% dispatcher.include(request, response); %>
+
+    <script>
+        function confirmLogout(event)
+        {
+            if (confirm("Sei sicuro di voler effettuare il logout?"))
+            {
+                window.location.href = "${pageContext.request.contextPath}/logout-servlet-admin";
+            }
+            else
+            {
+                event.preventDefault();
+            }
+        }
+    </script>
+
+    <script>
+        let hamburger = document.querySelector('.hamburger');
+        let leftside = document.querySelector('.leftside');
+
+        hamburger.addEventListener("click", function()
+        {
+            leftside.classList.toggle("show");
+        });
+    </script>
 
 </body>
 </html>

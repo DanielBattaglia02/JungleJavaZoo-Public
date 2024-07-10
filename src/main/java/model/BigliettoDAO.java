@@ -175,9 +175,9 @@ public class BigliettoDAO
         String result = null;
 
         String query = "UPDATE biglietto SET tipo = ?, " +
-                "tariffa = ?, " +
-                "note = ? " +
-                "WHERE ID = ?";
+                        "tariffa = ?, " +
+                        "note = ? " +
+                        "WHERE ID = ?";
 
         try
         {
@@ -225,7 +225,7 @@ public class BigliettoDAO
             }
             else
             {
-                result = "7";   //problemi nell'inserimento
+                    result = "7";   //problemi nell'inserimento
             }
 
         }

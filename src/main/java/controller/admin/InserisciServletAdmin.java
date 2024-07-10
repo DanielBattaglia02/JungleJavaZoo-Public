@@ -17,6 +17,7 @@ import java.nio.file.Files;
 import java.nio.file.Paths;
 import java.nio.file.StandardCopyOption;
 import java.util.Base64;
+import java.util.List;
 import java.util.Properties;
 
     /*librerie per l'inoltro delle email*/
@@ -52,8 +53,6 @@ public class InserisciServletAdmin extends HttpServlet
 
             request.setAttribute("message", result);
         }
-
-            /*si vuole inviare una newsletter a tutti*/
         else if (pageName.equals("newsletterInoltrata"))
         {
             String descrizione = request.getParameter("descrizione");
@@ -62,7 +61,7 @@ public class InserisciServletAdmin extends HttpServlet
 
                 //memorizzazione immagine
             GestioneImmagini gestioneImmagini = new GestioneImmagini();
-            String fileName = gestioneImmagini.memorizzazioneImmagine(filePart, request);
+            String fileName = gestioneImmagini.memorizzazioneImmagine(filePart, request, "/img/newsletter");
 
                 //inserimento della newsletter appena creata nella tabella newsletter_inoltrata
             NewsletterInoltrataDAO newsletterInoltrataDAO = new NewsletterInoltrataDAO();
@@ -74,6 +73,80 @@ public class InserisciServletAdmin extends HttpServlet
                 EmailSender emailSender = new EmailSender();
                 emailSender.inviaEmailATutti(titolo, fileName, descrizione, request);
             }
+
+            request.setAttribute("message", result);
+        }
+        else if (pageName.equals("biglietto"))
+        {
+            String tipo = request.getParameter("tipo");
+            String note = request.getParameter("note");
+            double tariffa = Double.parseDouble(request.getParameter("tariffa"));
+
+            BigliettoDAO bigliettoDAO = new BigliettoDAO();
+            String result = bigliettoDAO.inserisciNuovo(tipo, tariffa, note);
+
+            if(result.equals("6"))
+            {
+                /*Aggiorna la lista nel ServletContext*/
+                BigliettoDAO bigliettoDAO2 = new BigliettoDAO();
+                List<Biglietto> biglietti2 = bigliettoDAO2.visualizzaTutto();
+                getServletContext().setAttribute("biglietti", biglietti2);
+            }
+
+            request.setAttribute("message", result);
+        }
+        else if (pageName.equals("area"))
+        {
+            String nome = request.getParameter("nome");
+            String note = request.getParameter("note");
+
+            AreaDAO areaDAO = new AreaDAO();
+            String result = areaDAO.inserisciNuovo(nome, note);
+
+            request.setAttribute("message", result);
+        }
+        else if (pageName.equals("specie"))
+        {
+            String nome = request.getParameter("nome");
+
+            SpecieDAO specieDAO = new SpecieDAO();
+            String result = specieDAO.inserisciNuovo(nome);
+
+            request.setAttribute("message", result);
+        }
+        else if (pageName.equals("animale"))
+        {
+            String note = request.getParameter("note");
+            String nome = request.getParameter("nome");
+            int IDspecie = Integer.parseInt(request.getParameter("IDspecie"));
+            int IDhabitat = Integer.parseInt(request.getParameter("IDhabitat"));
+            Part filePart = request.getPart("img");
+
+            //memorizzazione immagine
+            GestioneImmagini gestioneImmagini = new GestioneImmagini();
+            String fileName = gestioneImmagini.memorizzazioneImmagine(filePart, request, "/img/animali");
+
+            AnimaleDAO animaleDAO = new AnimaleDAO();
+            String result = animaleDAO.inserisciNuovo(fileName, nome, note, IDspecie, IDhabitat);
+
+            request.setAttribute("message", result);
+        }
+        else if (pageName.equals("habitat"))
+        {
+            String note = request.getParameter("note");
+            String descrizione = request.getParameter("descrizione");
+            String nome = request.getParameter("nome");
+            int IDspecie = Integer.parseInt(request.getParameter("IDspecie"));
+            int IDarea = Integer.parseInt(request.getParameter("IDarea"));
+            int numMaxAnimali = Integer.parseInt(request.getParameter("numMaxAnimali"));
+            Part filePart = request.getPart("img");
+
+            //memorizzazione immagine
+            GestioneImmagini gestioneImmagini = new GestioneImmagini();
+            String fileName = gestioneImmagini.memorizzazioneImmagine(filePart, request, "/img/habitatAnimali");
+
+            HabitatDAO habitatDAO = new HabitatDAO();
+            String result = habitatDAO.inserisciNuovo(nome, fileName, descrizione, note, numMaxAnimali, IDarea, IDspecie);
 
             request.setAttribute("message", result);
         }
