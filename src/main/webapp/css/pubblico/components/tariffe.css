@@ -20,7 +20,7 @@ table th, table td {
 }
 
 table th {
-    background-color: #be7900;
+    background-color: #de9003;
     color: white;
     font-weight: bold;
 }
@@ -42,7 +42,7 @@ table tr:hover {
 }
 
 .shopping-button {
-    background-color: #de9003;
+    background-color: #de9001;
     color: white;
     padding: 10px 20px;
     text-align: center;
@@ -55,7 +55,7 @@ table tr:hover {
 }
 
 .shopping-button:hover {
-    background-color: #d28901;
+    background-color: #de9003;
 }
 
 .note {

@@ -34,16 +34,15 @@
         <div class="pagine-container">
             <div class="box">
                 <div class="tipo">PAGINE</div>
-                <a  onclick="redirectTo('contattaci')">Home</a>
-                <a  onclick="redirectTo('chiSiamo')">Chi siamo</a>
-                <a href="">Animali</a>
-                <a href="">Habitat</a>
-                <a  onclick="redirectTo('tariffe')">Tariffe</a>
+                <a onclick="redirectTo('contattaci')">Home</a>
+                <a onclick="redirectTo('chiSiamo')">Chi siamo</a>
+                <a onclick="redirectTo('habitat')">Habitat e animali</a>
+                <a onclick="redirectTo('tariffe')">Tariffe</a>
                 <a onclick="redirectTo('contattaci')">Contattaci</a>
             </div>
             <div class="box">
                 <div class="tipo">ACQUISTI</div>
-                <a href="">Area personale</a>
+                <a onclick="redirectTo('areaPersonale')">Area personale</a>
                 <a href="">Acquisto biglietti</a>
                 <a href="">Carrello</a>
             </div>
@@ -64,16 +63,16 @@
         <div class="social-container">
             <div class="box-container">
                 <div class="box">
-                    <a><img class="icona" src="${pageContext.request.contextPath}/img/social/instagram.png"></a>
+                    <img class="icona" src="${pageContext.request.contextPath}/img/social/instagram.png">
                 </div>
                 <div class="box">
-                    <a><img class="icona" src="${pageContext.request.contextPath}/img/social/facebook.png"></a>
+                    <img class="icona" src="${pageContext.request.contextPath}/img/social/facebook.png">
                 </div>
                 <div class="box">
-                    <a><img class="icona" src="${pageContext.request.contextPath}/img/social/x.png"></a>
+                    <img class="icona" src="${pageContext.request.contextPath}/img/social/x.png">
                 </div>
                 <div class="box">
-                    <a><img class="icona" src="${pageContext.request.contextPath}/img/social/tiktok.png"></a>
+                    <img class="icona" src="${pageContext.request.contextPath}/img/social/tiktok.png">
                 </div>
             </div>
 

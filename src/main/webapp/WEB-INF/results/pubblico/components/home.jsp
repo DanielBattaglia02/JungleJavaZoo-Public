@@ -22,13 +22,23 @@
         <div class="mySlides fade">
             <div class="numbertext">1 / 2</div>
             <img src="${pageContext.request.contextPath}/img/slideshow/tigre.jpg">
-            <div class="text">SCOPRI I NOSTRI ANIMALI</div>
+            <div class="text" onclick="raggiungiHabitat()">SCOPRI I NOSTRI HABITAT ED ANIMALI</div>
+
+            <!-- form nascosto -->
+            <form id="habitat" action="visualizza-servlet-pubblico" method="post" style="display: none;">
+                <input type="hidden" name="pageName" value="habitat">
+            </form>
         </div>
 
         <div class="mySlides fade">
             <div class="numbertext">2 / 2</div>
             <img src="${pageContext.request.contextPath}/img/slideshow/serpente.jpg">
-            <div class="text">GUARDA I NOSTRI HABITAT</div>
+            <div class="text" onclick="raggiungiChiSiamo()">SCOPRI CHI SIAMO</div>
+
+            <!-- form nascosto -->
+            <form id="chiSiamo" action="visualizza-servlet-pubblico" method="post" style="display: none;">
+                <input type="hidden" name="pageName" value="chiSiamo">
+            </form>
         </div>
 
         <a class="prev" onclick="plusSlides(-1)">❮</a>
@@ -83,10 +93,11 @@
                     che periodicamente ci saranno tariffe speciali in giorni caratteristici.
                     Visitando la pagina potrai anche acquistare i biglietti.
                 </div>
-                <div id="tariffe" class="input" onclick="raggiungiTariffe()">SCOPRI TARIFFE</div>
+                <div class="input" onclick="raggiungiTariffe()">SCOPRI TARIFFE</div>
 
                     <!-- form nascosto -->
-                <form action="" method="post">
+                <form id="tariffe" action="visualizza-servlet-pubblico" method="post" style="display: none;">
+                    <input type="hidden" name="pageName" value="tariffe">
                 </form>
             </div>
         </div>
@@ -116,10 +127,11 @@
                     Attraverso il nostro form di contatto potrai chiedere supporto per qualsiasi
                     problematica e chiedere informazioni in merito a ciò che riguarda lo zoo.
                 </div>
-                <div id="formContatto" class="input" onclick="raggiungiForm()">RAGGIUNGI MODULO DI CONTATTO</div>
+                <div class="input" onclick="raggiungiForm()">RAGGIUNGI MODULO DI CONTATTO</div>
 
                     <!-- form nascosto -->
-                <form action="" method="post">
+                <form id="formContatto" action="visualizza-servlet-pubblico" method="post" style="display: none;">
+                    <input type="hidden" name="pageName" value="contattaci">
                 </form>
             </div>
         </div>
@@ -183,6 +195,16 @@
         function raggiungiForm()
         {
             document.getElementById('formContatto').submit();
+        }
+
+        function raggiungiChiSiamo()
+        {
+            document.getElementById('chiSiamo').submit();
+        }
+
+        function raggiungiHabitat()
+        {
+            document.getElementById('habitat').submit();
         }
     </script>
 

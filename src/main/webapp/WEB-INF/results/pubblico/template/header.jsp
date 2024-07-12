@@ -13,9 +13,34 @@
 
         <div class="sezione-user">
             <div class="profilo">
+
                 <img class="icona" src="${pageContext.request.contextPath}/img/user/iconaProfilo.png">
 
-                <div class="login">LOGIN</div>
+                <%
+                    HttpSession httpSession = request.getSession();
+
+                    if(httpSession!=null && httpSession.getAttribute("ruolo")!=null)
+                    {
+                        if(httpSession.getAttribute("ruolo").equals("utente"))
+                        {
+                %>
+
+                <div class="areaRiservata" onclick="redirectTo('areaRiservata')">AREA RISERVATA</div>
+
+                <%
+                        }
+                    }
+                    else
+                    {
+
+                %>
+
+                <div class="login" onclick="redirectTo('login')">LOGIN</div>
+
+                <%
+                    }
+                %>
+
             </div>
         </div>
 
@@ -32,8 +57,7 @@
                         <a class="dropbtn">SCOPRI IL PARCO<span class="arrow">&#9662;</span></a>
                         <!-- Tendina sotto "Scopri il parco" -->
                         <ul id="myDropdown" class="dropdown-content">
-                            <li><a href="">ANIMALI</a></li>
-                            <li><a href="">HABITAT</a></li>
+                            <li><a href="">HABITAT ED ANIMALI</a></li>
                         </ul>
                     </li>
                     <li><a onclick="redirectTo('tariffe')">TARIFFE</a></li>

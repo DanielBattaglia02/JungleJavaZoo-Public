@@ -16,21 +16,21 @@
             <div class="Daniel">
                 <div class="image">
                     <img src="${pageContext.request.contextPath}/img/chiSiamo/Daniel.jpeg" alt="Foto 1">
-                    <div class="text-overlay1">Daniel Battaglia - 22 anni - studente del secondo anno della facoltà di informatica di Fisciano</div>
+                    <div class="text-overlay1">Daniel Battaglia - 22 anni - studente al secondo anno della facoltà di informatica</div>
                 </div>
             </div>
 
             <div class="Francesco">
                 <div class="image">
                     <img src="${pageContext.request.contextPath}/img/chiSiamo/Francesco.jpeg" alt="Foto 2">
-                    <div class="text-overlay2">Francesco Vaiano - 20 anni - studente del secondo anno della facoltà di informatica di Fisciano</div>
+                    <div class="text-overlay2">Francesco Vaiano - 20 anni - studente al secondo anno della facoltà di informatica</div>
                 </div>
             </div>
 
             <div class="Mattia">
                 <div class="image">
                     <img src="${pageContext.request.contextPath}/img/chiSiamo/Mattia.png" alt="Foto 3">
-                    <div class="text-overlay3">Mattia Sicignano - 21 anni - studente del secondo anno della facoltà di informatica di Fisciano</div>
+                    <div class="text-overlay3">Mattia Sicignano - 21 anni - studente al secondo anno della facoltà di informatica</div>
                 </div>
             </div>
         </div>
