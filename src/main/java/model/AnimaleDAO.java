@@ -62,6 +62,60 @@ public class AnimaleDAO {
         return animali;
     }
 
+    public List<Animale> visualizzaAnimaliHabitat(int IDh)
+    {
+        List<Animale> animali = new ArrayList<>();
+
+        String query = "SELECT a.*, h.nome AS nomeHabitat , s.nome AS nomeSpecie " +
+                "FROM animale a " +
+                "JOIN habitat h ON a.IDhabitat = h.ID " +
+                "JOIN specie s ON a.IDspecie = s.ID " +
+                "WHERE a.IDhabitat = ?";
+
+        try
+        {
+            PreparedStatement statement = connessione.getConnection().prepareStatement(query);
+            statement.setInt(1, IDh);
+            ResultSet resultSet = statement.executeQuery();
+
+            while (resultSet.next())
+            {
+                int ID = resultSet.getInt("ID");
+                String img = resultSet.getString("img");
+                String nome = resultSet.getString("nome");
+                String note = resultSet.getString("note");
+                Timestamp dataRegistrazione = resultSet.getTimestamp("data_Registrazione");
+                int IDhabitat = resultSet.getInt("IDhabitat");
+                String nomeHabitat = resultSet.getString("nomeHabitat");
+                int IDspecie = resultSet.getInt("IDspecie");
+                String nomeSpecie = resultSet.getString("nomeSpecie");
+
+                Animale animale = new Animale(ID, img,nome, note, dataRegistrazione, IDhabitat, nomeHabitat, IDspecie, nomeSpecie);
+                animali.add(animale);
+            }
+        }
+        catch (SQLException e)
+        {
+            throw new RuntimeException(e);
+        }
+        finally
+        {
+            if (connessione != null)
+            {
+                try
+                {
+                    connessione.closeConnection();
+                }
+                catch (SQLException e)
+                {
+                    throw new RuntimeException(e);
+                }
+            }
+        }
+
+        return animali;
+    }
+
     public String eliminaSingolo(int id)
     {
         String result = null;

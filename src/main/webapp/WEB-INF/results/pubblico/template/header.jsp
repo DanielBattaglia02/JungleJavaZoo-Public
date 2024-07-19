@@ -57,7 +57,7 @@
                         <a class="dropbtn">SCOPRI IL PARCO<span class="arrow">&#9662;</span></a>
                         <!-- Tendina sotto "Scopri il parco" -->
                         <ul id="myDropdown" class="dropdown-content">
-                            <li><a href="">HABITAT ED ANIMALI</a></li>
+                            <li><a onclick="redirectTo('habitat')">HABITAT ED ANIMALI</a></li>
                         </ul>
                     </li>
                     <li><a onclick="redirectTo('tariffe')">TARIFFE</a></li>

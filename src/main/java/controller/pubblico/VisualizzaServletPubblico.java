@@ -205,6 +205,21 @@ public class VisualizzaServletPubblico extends HttpServlet
                 request.setAttribute("message", "1");
             }
         }
+        else if (pageName.equals("habitat"))
+        {
+            HabitatDAO habitatDAO = new HabitatDAO();
+            List<Habitat> listaHabitat = habitatDAO.visualizzaTutto();
+
+            request.setAttribute("listaHabitat", listaHabitat);
+        }
+        else if (pageName.equals("animale"))
+        {
+            int ID = Integer.parseInt(request.getParameter("ID"));
+            AnimaleDAO animaleDAO = new AnimaleDAO();
+            List<Animale> listaAnimali = animaleDAO.visualizzaAnimaliHabitat(ID);
+
+            request.setAttribute("listaAnimali", listaAnimali);
+        }
 
         RequestDispatcher requestDispatcher = request.getRequestDispatcher("index.jsp?pageName=" + pageName);
         requestDispatcher.forward(request, response);

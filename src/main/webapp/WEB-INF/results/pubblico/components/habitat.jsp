@@ -1,0 +1,35 @@
+<%@ page contentType="text/html;charset=UTF-8" language="java" %>
+<%@ taglib uri="http://java.sun.com/jsp/jstl/core" prefix="c" %>
+
+<html>
+<head>
+    <title>Lista habitat</title>
+    <link rel="stylesheet" href="${pageContext.request.contextPath}/css/pubblico/components/habitat.css" type="text/css">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+<body>
+
+    <h1 align="center">I NOSTRI HABITAT</h1>
+
+    <c:forEach var="habitat" items="${listaHabitat}">
+        <div class="container">
+            <img src="${pageContext.request.contextPath}/img/habitatAnimali/${habitat.img}">
+            <div class="nome">${habitat.nome}</div>
+            <div class="descrizione">${habitat.descrizione}</div>
+            <div class="bottone-animali" onclick="inviaForm()">VISUALIZZA ANIMALI</div>
+
+            <!-- form nascosto -->
+            <form action="visualizza-servlet-pubblico" id="formAnimali" method="post" style="display: none">
+                <input type="hidden" name="pageName" value="animale">
+                <input type="hidden" name="ID" value="${habitat.ID}">
+            </form>
+        </div>
+    </c:forEach>
+
+    <script>
+        function inviaForm() {
+            document.getElementById('formAnimali').submit();
+        }
+    </script>
+</body>
+</html>
