@@ -60,7 +60,7 @@
                 <input type="hidden" name="pageName" value="utenteRegistrato">
             </form>
 
-            <div style="margin-top: 2%;" class="titolo3">USERNAME: ${carrello.username}</div>
+            <div class="titolo3">USERNAME: ${carrello.username}</div>
             <div class="titolo3">NOME: ${carrello.nome_Utente}</div>
             <div class="titolo3">COGNOME: ${carrello.cognome_Utente}</div>
 

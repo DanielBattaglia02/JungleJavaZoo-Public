@@ -263,13 +263,13 @@ table .bottone:hover{
 }
 
 .titolo2{
-    width: auto;
     font-size: 15px;
     font-weight: normal;
     padding: 0 10px;
     cursor: pointer;
     float: left;
     clear: both;
+    margin-bottom: 5px;
 }
 
 .titolo2:hover{

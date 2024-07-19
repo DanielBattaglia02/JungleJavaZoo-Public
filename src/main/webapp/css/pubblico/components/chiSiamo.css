@@ -77,3 +77,9 @@
 .Daniel .image:hover .text-overlay1, .Francesco .image:hover .text-overlay2, .Mattia .image:hover .text-overlay3 {
     opacity: 1; /* Mostra il testo overlay quando si passa sopra l'immagine */
 }
+
+@media (max-width: 600px) {
+    .Daniel .text-overlay1, .Francesco .text-overlay2, .Mattia .text-overlay3 {
+        width: 50%;
+    }
+}

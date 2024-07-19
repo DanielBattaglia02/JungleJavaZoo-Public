@@ -16,10 +16,10 @@
             <img src="${pageContext.request.contextPath}/img/habitatAnimali/${habitat.img}">
             <div class="nome">${habitat.nome}</div>
             <div class="descrizione">${habitat.descrizione}</div>
-            <div class="bottone-animali" onclick="inviaForm()">VISUALIZZA ANIMALI</div>
+            <div class="bottone-animali" onclick="inviaForm(${habitat.ID})">VISUALIZZA ANIMALI</div>
 
             <!-- form nascosto -->
-            <form action="visualizza-servlet-pubblico" id="formAnimali" method="post" style="display: none">
+            <form action="visualizza-servlet-pubblico" id="formAnimali${habitat.ID}" method="post" style="display: none">
                 <input type="hidden" name="pageName" value="animale">
                 <input type="hidden" name="ID" value="${habitat.ID}">
             </form>
@@ -27,8 +27,8 @@
     </c:forEach>
 
     <script>
-        function inviaForm() {
-            document.getElementById('formAnimali').submit();
+        function inviaForm(index) {
+            document.getElementById('formAnimali' + index).submit();
         }
     </script>
 </body>

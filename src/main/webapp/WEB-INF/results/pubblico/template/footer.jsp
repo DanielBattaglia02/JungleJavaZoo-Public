@@ -1,10 +1,3 @@
-<%--
-  Created by IntelliJ IDEA.
-  User: 2joke
-  Date: 02/06/2024
-  Time: 17:55
-  To change this template use File | Settings | File Templates.
---%>
 <%@ page contentType="text/html;charset=UTF-8" language="java" %>
 <html>
 <head>
@@ -42,7 +35,7 @@
             </div>
             <div class="box">
                 <div class="tipo">ACQUISTI</div>
-                <a onclick="redirectTo('areaPersonale')">Area personale</a>
+                <a onclick="redirectTo2('areaRiservata')">Area riservata</a>
                 <a href="">Acquisto biglietti</a>
                 <a href="">Carrello</a>
             </div>
@@ -78,8 +71,14 @@
 
             <div class="box-right"><a onclick="redirectTo('home')">JungleJavaZoo</a></div>
 
+            <!-- form nascosto1 -->
             <form id="hiddenForm" action="visualizza-servlet-pubblico" method="post" style="display:none;">
                 <input type="hidden" name="pageName" id="hiddenPageName" value="">
+            </form>
+
+            <!-- form nascosto2 -->
+            <form id="hiddenForm2" action="visualizza-loggato" method="post" style="display:none;">
+                <input type="hidden" name="pageName" id="hiddenPageName2" value="">
             </form>
         </div>
     </div>
@@ -89,6 +88,12 @@
         {
             document.getElementById('hiddenPageName').value = pageName;
             document.getElementById('hiddenForm').submit();
+        }
+
+        function redirectTo2(pageName)
+        {
+            document.getElementById('hiddenPageName2').value = pageName;
+            document.getElementById('hiddenForm2').submit();
         }
     </script>
 

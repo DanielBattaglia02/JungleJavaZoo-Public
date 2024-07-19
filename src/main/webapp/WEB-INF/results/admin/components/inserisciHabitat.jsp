@@ -39,7 +39,7 @@
 
             <label>AREA:</label>
             <select id="area" name="IDarea" required>
-                <option value="">Seleziona una specie</option>
+                <option value="">Seleziona un'area</option>
                 <c:forEach var="area" items="${listaAree}">
                     <option value="${area.ID}">${area.nome}</option>
                 </c:forEach>

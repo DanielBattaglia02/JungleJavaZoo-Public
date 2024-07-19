@@ -25,7 +25,7 @@
                         {
                 %>
 
-                <div class="areaRiservata" onclick="redirectTo('areaRiservata')">AREA RISERVATA</div>
+                <div class="areaRiservata" onclick="redirectTo2('areaRiservata')">AREA RISERVATA</div>
 
                 <%
                         }
@@ -66,8 +66,14 @@
                 </ul>
             </navbar>
 
+            <!-- form nascosto1 -->
             <form id="hiddenForm" action="visualizza-servlet-pubblico" method="post" style="display:none;">
                 <input type="hidden" name="pageName" id="hiddenPageName" value="">
+            </form>
+
+            <!-- form nascosto2 -->
+            <form id="hiddenForm2" action="visualizza-loggato" method="post" style="display:none;">
+                <input type="hidden" name="pageName" id="hiddenPageName2" value="">
             </form>
 
             <navbar class="menu2">
@@ -130,6 +136,12 @@
         {
             document.getElementById('hiddenPageName').value = pageName;
             document.getElementById('hiddenForm').submit();
+        }
+
+        function redirectTo2(pageName)
+        {
+            document.getElementById('hiddenPageName2').value = pageName;
+            document.getElementById('hiddenForm2').submit();
         }
     </script>
 

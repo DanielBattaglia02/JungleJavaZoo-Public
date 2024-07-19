@@ -1,0 +1,13 @@
+.box-area-riservata{
+    width: 100%;
+    border: 1px solid black;
+    padding: 20px;
+    background-color: #fde6e6;
+    color: black;
+    float: left;
+}
+
+.box-area-riservata:hover{
+    opacity: 0.6;
+    cursor: pointer;
+}

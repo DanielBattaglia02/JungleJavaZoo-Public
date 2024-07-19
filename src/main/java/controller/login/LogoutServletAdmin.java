@@ -22,7 +22,7 @@ public class LogoutServletAdmin extends HttpServlet
             session.invalidate();      //Invalida la sessione corrente
         }
 
-        response.sendRedirect("admin00/login.jsp");     //Reindirizza l'utente alla pagina di login
+        response.sendRedirect("admin00/index.jsp");     //Reindirizza l'utente alla pagina di login
     }
 
     @Override
