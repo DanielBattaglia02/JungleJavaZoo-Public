@@ -67,6 +67,8 @@ public class DettagliCarrelloDAO
         return carrello;
     }
 
+
+
     public void incrementaQuantita(int IDb, int IDc)
     {
         String query = "SELECT quantita FROM dettagli_carrello " +
@@ -171,6 +173,69 @@ public class DettagliCarrelloDAO
                     {
                         throw new RuntimeException(e);
                     }
+                }
+            }
+        }
+        catch (SQLException e)
+        {
+            throw new RuntimeException(e);
+        }
+        finally
+        {
+            if (connessione != null)
+            {
+                try
+                {
+                    connessione.closeConnection();
+                }
+                catch (SQLException e)
+                {
+                    throw new RuntimeException(e);
+                }
+            }
+        }
+    }
+
+    public void aggiungiDettaglio(int IDb, int IDc, int quant)
+    {
+        String query = "SELECT quantita FROM dettagli_carrello " +
+                "WHERE IDcarrello=? and IDbiglietto=?";
+
+        try
+        {
+            PreparedStatement statement = connessione.getConnection().prepareStatement(query);
+            statement.setInt(1, IDc);
+            statement.setInt(2, IDb);
+            ResultSet resultSet = statement.executeQuery();     //quando usi select, si usa executequery
+
+            if(!resultSet.next())
+            {
+                String query2 = "INSERT INTO dettagli_carrello (quantita, IDbiglietto, IDcarrello) " +
+                        "VALUES (?, ?, ?)";
+
+                PreparedStatement statement2 = connessione.getConnection().prepareStatement(query2);
+                statement2.setInt(1, quant);
+                statement2.setInt(2, IDb);
+                statement2.setInt(3, IDc);
+                statement2.executeUpdate();
+            }
+            else
+            {
+                int quantita = resultSet.getInt("quantita") + quant;
+
+                String query3 = "UPDATE dettagli_carrello SET quantita=?, data_Ultima_Modifica=CURRENT_TIMESTAMP() WHERE IDcarrello=? and IDbiglietto=?";
+
+                try
+                {
+                    PreparedStatement statement3 = connessione.getConnection().prepareStatement(query3);
+                    statement3.setInt(1, quantita);
+                    statement3.setInt(2, IDc);
+                    statement3.setInt(3, IDb);
+                    statement3.executeUpdate();
+                }
+                catch (SQLException e)
+                {
+                    throw new RuntimeException(e);
                 }
             }
         }

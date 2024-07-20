@@ -2,12 +2,12 @@
     width: 100%;
     border: 1px solid black;
     padding: 20px;
-    background-color: #fde6e6;
-    color: black;
+    background-color: #de9003;
+    color: white;
     float: left;
+    cursor: pointer;
 }
 
 .box-area-riservata:hover{
-    opacity: 0.6;
-    cursor: pointer;
+    opacity: 0.7;
 }

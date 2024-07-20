@@ -1,0 +1,49 @@
+h2{
+    text-transform: uppercase;
+}
+
+.biglietto-container{
+    width: 100%;
+    float: left;
+    height: auto;
+    margin-bottom: 20px;
+    display: flex;
+    border-radius: 10px;
+    border: 1px solid black;
+}
+
+.biglietto-container .prima-parte{
+    min-width: 20%;
+    float: left;
+    background-color: #d28903;
+    min-height: auto;
+    border-right: 1px solid black;
+    border-bottom-left-radius: 10px;
+    border-top-left-radius: 10px;
+}
+
+.biglietto-container .seconda-parte{
+    width: 80%;
+    float: left;
+    background-color: #f6f6f6;
+    padding: 20px;
+    border-bottom-right-radius: 10px;
+    border-top-right-radius: 10px;
+}
+
+.bottone-cont{
+    padding: 10px;
+    display: block;
+    background-color: #d28903;
+    color: white;
+    border: 1px solid black;
+    border-radius: 3px;
+    margin-top: 15px;
+    font-size: 15px;
+    cursor: pointer;
+    margin-bottom: 10px;
+}
+
+.bottone-cont:hover{
+    opacity: 0.8;
+}

@@ -62,7 +62,7 @@
                     </li>
                     <li><a onclick="redirectTo('tariffe')">TARIFFE</a></li>
                     <li><a onclick="redirectTo('contattaci')">CONTATTACI</a></li>
-                    <li><a href="">ACQUISTA IL TUO BIGLIETTO</a></li>
+                    <li><a onclick="redirectTo('shop')">ACQUISTA IL TUO BIGLIETTO</a></li>
                 </ul>
             </navbar>
 
@@ -78,7 +78,7 @@
 
             <navbar class="menu2">
                 <ul>
-                    <li><a href="">CARRELLO</a></li>
+                    <li><a onclick="redirectTo('carrello')">CARRELLO</a></li>
                 </ul>
             </navbar>
 

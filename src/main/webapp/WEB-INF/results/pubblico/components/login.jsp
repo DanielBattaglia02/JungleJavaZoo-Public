@@ -4,9 +4,12 @@
     String message = (String) request.getAttribute("message");
 %>
 
+<!DOCTYPE html>
+<html lang="it">
 <html>
 <head>
 
+    <meta charset="UTF-8">
     <title>Login</title>
     <link rel="stylesheet" href="${pageContext.request.contextPath}/css/pubblico/components/login.css" type="text/css">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">

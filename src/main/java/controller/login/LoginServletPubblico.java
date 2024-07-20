@@ -7,14 +7,13 @@ import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.HttpSession;
-import model.AdminDAO;
-import model.Connessione;
-import model.UtenteDAO;
+import model.*;
 
 import java.io.IOException;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.util.List;
 
 @WebServlet(name="login-servlet-pubblico", value="/login-servlet-pubblico")
 public class LoginServletPubblico extends HttpServlet
@@ -45,7 +44,25 @@ public class LoginServletPubblico extends HttpServlet
 
                 synchronized (session)
                 {
+                    List<DettagliCarrello> carrelloSessione = (List<DettagliCarrello>) session.getAttribute("carrelloSessione");
                     int userId = resultSet.getInt("id");
+
+                    if(carrelloSessione!=null)
+                    {
+                        CarrelloDAO carrelloDAO = new CarrelloDAO();
+                        Carrello carrello = carrelloDAO.visualizzaTutto(userId);
+                        carrelloDAO.chiudiConnessione();
+
+                        DettagliCarrelloDAO dettagliCarrelloDAO = new DettagliCarrelloDAO();
+
+                        for(DettagliCarrello dettaglio: carrelloSessione)
+                        {
+                            dettagliCarrelloDAO.aggiungiDettaglio(dettaglio.getIDbiglietto(), carrello.getID(), dettaglio.getQuantita());
+                        }
+
+                        session.removeAttribute("carrelloSessione");
+                    }
+
                     UtenteDAO utenteDAO = new UtenteDAO();
                     utenteDAO.modificaDataUltimoAccesso(userId);
 
@@ -55,6 +72,8 @@ public class LoginServletPubblico extends HttpServlet
 
                     pageName = "home";
                 }
+
+
             }
             else
             {

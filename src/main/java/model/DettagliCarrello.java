@@ -1,6 +1,7 @@
 package model;
 
 import java.sql.Timestamp;
+import java.time.LocalDateTime;
 
 public class DettagliCarrello
 {
@@ -21,6 +22,22 @@ public class DettagliCarrello
         this.data_Registrazione = data_Registrazione;
         this.data_Ultima_Modifica = data_Ultima_Modifica;
         this.IDcarrello = IDcarrello;
+        this.IDbiglietto = IDbiglietto;
+        this.tipo_Biglietto = tipo_Biglietto;
+    }
+
+    public DettagliCarrello(double costo, int quantita, int IDbiglietto, String tipo_Biglietto)
+    {
+        this.ID = 0;
+        this.costo = costo;
+        this.quantita = quantita;
+
+        LocalDateTime now = LocalDateTime.now();
+        Timestamp timestamp = Timestamp.valueOf(now);
+        this.data_Registrazione = timestamp;
+        this.data_Ultima_Modifica = timestamp;
+
+        this.IDcarrello = 0;
         this.IDbiglietto = IDbiglietto;
         this.tipo_Biglietto = tipo_Biglietto;
     }

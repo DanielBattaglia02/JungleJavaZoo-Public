@@ -36,8 +36,8 @@
             <div class="box">
                 <div class="tipo">ACQUISTI</div>
                 <a onclick="redirectTo2('areaRiservata')">Area riservata</a>
-                <a href="">Acquisto biglietti</a>
-                <a href="">Carrello</a>
+                <a onclick="redirectTo2('shop')">Acquisto biglietti</a>
+                <a onclick="redirectTo('carrello')">Carrello</a>
             </div>
             <div class="box">
                 <div class="tipo">DOCUMENTI</div>

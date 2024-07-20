@@ -12,6 +12,7 @@ import model.*;
 import java.io.IOException;
 import java.text.ParseException;
 import java.text.SimpleDateFormat;
+import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
 
@@ -219,6 +220,118 @@ public class VisualizzaServletPubblico extends HttpServlet
             List<Animale> listaAnimali = animaleDAO.visualizzaAnimaliHabitat(ID);
 
             request.setAttribute("listaAnimali", listaAnimali);
+        }
+        else if (pageName.equals("shop"))
+        {
+            String parametro = request.getParameter("quantita");
+
+            if(parametro!=null)
+            {
+                int quant = Integer.parseInt(request.getParameter("quantita"));
+                int IDb = Integer.parseInt(request.getParameter("id"));
+
+                HttpSession session = request.getSession();
+
+                if(session!=null && session.getAttribute("ID")!=null && session.getAttribute("ruolo").equals("utente"))
+                {
+                    int IDu = (Integer) session.getAttribute("ID");
+
+                    CarrelloDAO carrelloDAO = new CarrelloDAO();
+                    Carrello carrello = carrelloDAO.visualizzaTutto(IDu);
+
+                    DettagliCarrelloDAO dettagliCarrelloDAO = new DettagliCarrelloDAO();
+                    dettagliCarrelloDAO.aggiungiDettaglio(IDb, carrello.getID(), quant);
+
+                    carrelloDAO.modificaDataUltimoAccesso(IDu);
+
+                    carrelloDAO.chiudiConnessione();
+                }
+                else
+                {
+                    // L'utente non è loggato, memorizza i dettagli del carrello in sessione
+                    List<DettagliCarrello> carrelloSessione = (List<DettagliCarrello>) session.getAttribute("carrelloSessione");
+
+                    if (carrelloSessione == null)
+                    {
+                        carrelloSessione = new ArrayList<>();
+                    }
+
+                    boolean itemExists = false;
+
+                    for (DettagliCarrello dettaglio : carrelloSessione)
+                    {
+                        if (dettaglio.getIDbiglietto() == IDb)
+                        {
+                            // Se il prodotto esiste già nel carrello, aggiorna la quantità
+                            dettaglio.setQuantita(dettaglio.getQuantita() + quant);
+                            itemExists = true;
+                            break;
+                        }
+                    }
+
+                    if (!itemExists)
+                    {
+                        BigliettoDAO bigliettoDAO = new BigliettoDAO();
+                        Biglietto biglietto = bigliettoDAO.cercaBiglietto(IDb);
+
+                        // Se il prodotto non esiste nel carrello, aggiungilo
+                        carrelloSessione.add(new DettagliCarrello(biglietto.getTariffa()*quant, quant, biglietto.getID(), biglietto.getTipo()));
+                    }
+
+                    session.setAttribute("carrelloSessione", carrelloSessione);
+                }
+
+                request.setAttribute("message", "1");
+            }
+        }
+        else if (pageName.equals("carrello"))
+        {
+            HttpSession session = request.getSession();
+
+            if(session!=null && session.getAttribute("ID")!=null && session.getAttribute("ruolo").equals("utente"))
+            {
+                int IDu = (Integer) session.getAttribute("ID");
+
+                CarrelloDAO carrelloDAO = new CarrelloDAO();
+                Carrello carrello = carrelloDAO.visualizzaTutto(IDu);
+
+                DettagliCarrelloDAO dettagliCarrelloDAO = new DettagliCarrelloDAO();
+                List<DettagliCarrello> dettagliCarrelloList = dettagliCarrelloDAO.visualizzaTutto(carrello.getID());
+
+                request.setAttribute("dettagli", dettagliCarrelloList);
+                request.setAttribute("carrello", carrello);
+
+                carrelloDAO.chiudiConnessione();
+            }
+            else
+            {
+                request.setAttribute("carrelloSessione", (List<DettagliCarrello>) session.getAttribute("carrelloSessione"));
+            }
+        }
+        else if (pageName.equals("acquista"))
+        {
+            HttpSession session = request.getSession();
+
+            if(session!=null && session.getAttribute("ID")!=null && session.getAttribute("ruolo").equals("utente"))
+            {
+                int IDu = (Integer) session.getAttribute("ID");
+
+                CarrelloDAO carrelloDAO = new CarrelloDAO();
+                Carrello carrello = carrelloDAO.visualizzaTutto(IDu);
+
+                OrdineDAO ordineDAO = new OrdineDAO();
+                String result = ordineDAO.effettuaOrdine(carrello.getID());
+
+                request.setAttribute("message", result);
+
+                carrelloDAO.chiudiConnessione();
+
+                pageName = "carrello";
+            }
+            else
+            {
+                pageName = "login";
+            }
         }
 
         RequestDispatcher requestDispatcher = request.getRequestDispatcher("index.jsp?pageName=" + pageName);

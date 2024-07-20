@@ -11,7 +11,8 @@ public class OrdineDAO {
         connessione = new Connessione();
     }
 
-    public List<Ordine> visualizzaTutto() {
+    public List<Ordine> visualizzaTutto()
+    {
         List<Ordine> ordini = new ArrayList<>();
 
         String query = "SELECT o.*, u.username, u.nome, u.cognome, c.ID FROM ordine o " +
@@ -115,7 +116,7 @@ public class OrdineDAO {
             carrelloDAO.svuotaCarrello(IDc);
             carrelloDAO.chiudiConnessione();
 
-            int IDordine =creaOrdine(carrello);
+            int IDordine = creaOrdine(carrello);
 
             for(DettagliCarrello dettaglio: dettagliCarrelloList)
             {
@@ -127,9 +128,49 @@ public class OrdineDAO {
         }
         else
         {
-            result = "2";
+            result = "2";   //carrelo vuoto
         }
 
         return result;
+    }
+
+    public List<Ordine> cercaOrdini(int IDu)
+    {
+        List<Ordine> ordini = new ArrayList<>();
+
+        String query = "SELECT o.*, u.username, u.nome, u.cognome, c.ID FROM ordine o " +
+                "JOIN carrello c ON c.IDutente=o.IDutente " +
+                "JOIN utente u ON u.ID=o.IDutente " +
+                "WHERE o.IDutente = ?";
+
+        try
+        {
+            PreparedStatement statement = connessione.getConnection().prepareStatement(query);
+            statement.setInt(1, IDu);
+            ResultSet resultSet = statement.executeQuery();     //quando usi select, si usa executequery
+
+            while (resultSet.next())
+            {
+                int ID = resultSet.getInt("o.ID");
+                String codice = resultSet.getString("o.codice");
+                double costo_Totale = resultSet.getDouble("o.costo_Totale");
+                String note = resultSet.getString("o.note");
+                Timestamp dataRegistrazione = resultSet.getTimestamp("o.data_Registrazione");
+                int IDutente = resultSet.getInt("IDutente");
+                String nome = resultSet.getString("u.nome");
+                String cognome = resultSet.getString("u.cognome");
+                String username = resultSet.getString("u.username");
+                int IDcarrello = resultSet.getInt("c.ID");
+
+                Ordine ordine = new Ordine(ID, codice, costo_Totale, note, dataRegistrazione, IDutente, nome, cognome, username, IDcarrello);
+                ordini.add(ordine);
+            }
+        }
+        catch (SQLException e)
+        {
+            throw new RuntimeException(e);
+        }
+
+        return ordini;
     }
 }

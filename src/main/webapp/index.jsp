@@ -17,10 +17,13 @@
 
 %>
 
+<!DOCTYPE html>
+<html lang="it">
 <html>
 <head>
 
-    <title>Homepage</title>
+    <meta charset="UTF-8">
+    <title>JungleJavaZoo</title>
     <link rel="stylesheet" href="${pageContext.request.contextPath}/css/pubblico/homepage.css" type="text/css">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
