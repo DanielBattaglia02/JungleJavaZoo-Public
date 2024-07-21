@@ -173,4 +173,42 @@ public class OrdineDAO {
 
         return ordini;
     }
+
+    public Ordine visualizzaOrdine(int ID)
+    {
+        Ordine ordine = null;
+
+        String query = "SELECT o.*, u.username, u.nome, u.cognome, c.ID FROM ordine o " +
+                "JOIN carrello c ON c.IDutente=o.IDutente " +
+                "JOIN utente u ON u.ID=o.IDutente " +
+                "WHERE o.ID = ?";
+
+        try
+        {
+            PreparedStatement statement = connessione.getConnection().prepareStatement(query);
+            statement.setInt(1, ID);
+            ResultSet resultSet = statement.executeQuery();  //quando usi select, si usa executequery
+
+            if (resultSet.next())
+            {
+                String codice = resultSet.getString("o.codice");
+                double costo_Totale = resultSet.getDouble("o.costo_Totale");
+                String note = resultSet.getString("o.note");
+                Timestamp dataRegistrazione = resultSet.getTimestamp("o.data_Registrazione");
+                int IDutente = resultSet.getInt("IDutente");
+                String nome = resultSet.getString("u.nome");
+                String cognome = resultSet.getString("u.cognome");
+                String username = resultSet.getString("u.username");
+                int IDcarrello = resultSet.getInt("c.ID");
+
+                ordine = new Ordine(ID, codice, costo_Totale, note, dataRegistrazione, IDutente, nome, cognome, username, IDcarrello);
+            }
+        }
+        catch (SQLException e)
+        {
+            throw new RuntimeException(e);
+        }
+
+        return ordine;
+    }
 }

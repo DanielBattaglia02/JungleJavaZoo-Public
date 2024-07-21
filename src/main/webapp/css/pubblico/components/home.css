@@ -17,9 +17,9 @@ body {
 
 /* Slideshow container */
 .slideshow-container {
-    margin: 0 5%;
+    margin: 0 7.5%;
     position: relative;
-    width: 90%;
+    width: 85%;
     border: 5px solid black;
     overflow: hidden;
 }

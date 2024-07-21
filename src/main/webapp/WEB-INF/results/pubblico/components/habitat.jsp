@@ -17,7 +17,7 @@
 
     <c:forEach var="habitat" items="${listaHabitat}">
         <div class="container">
-            <img src="${pageContext.request.contextPath}/img/habitatAnimali/${habitat.img}">
+            <img alt="Un animale del nostro zoo" src="${pageContext.request.contextPath}/img/habitatAnimali/${habitat.img}">
             <div class="nome">${habitat.nome}</div>
             <div class="descrizione">${habitat.descrizione}</div>
             <div class="bottone-animali" onclick="inviaForm(${habitat.ID})">VISUALIZZA ANIMALI</div>

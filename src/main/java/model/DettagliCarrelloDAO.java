@@ -258,4 +258,34 @@ public class DettagliCarrelloDAO
             }
         }
     }
+
+    public void eliminaDettaglio(int ID)
+    {
+        String query = "DELETE FROM dettagli_carrello WHERE ID=?";
+
+        try
+        {
+            PreparedStatement statement = connessione.getConnection().prepareStatement(query);
+            statement.setInt(1, ID);
+            statement.executeUpdate();
+        }
+        catch (SQLException e)
+        {
+            throw new RuntimeException(e);
+        }
+        finally
+        {
+            if (connessione != null)
+            {
+                try
+                {
+                    connessione.closeConnection();
+                }
+                catch (SQLException e)
+                {
+                    throw new RuntimeException(e);
+                }
+            }
+        }
+    }
 }

@@ -25,7 +25,7 @@
 
         <div class="mySlides fade">
             <div class="numbertext">1 / 2</div>
-            <img src="${pageContext.request.contextPath}/img/slideshow/tigre.jpg">
+            <img alt="immagine per raggiungere pagine di habitat ed animali" src="${pageContext.request.contextPath}/img/slideshow/tigre.jpg">
             <div class="text" onclick="raggiungiHabitat()">SCOPRI I NOSTRI HABITAT ED ANIMALI</div>
 
             <!-- form nascosto -->
@@ -36,7 +36,7 @@
 
         <div class="mySlides fade">
             <div class="numbertext">2 / 2</div>
-            <img src="${pageContext.request.contextPath}/img/slideshow/serpente.jpg">
+            <img alt="immagine per raggiungere pagina chi siamo" src="${pageContext.request.contextPath}/img/slideshow/serpente.jpg">
             <div class="text" onclick="raggiungiChiSiamo()">SCOPRI CHI SIAMO</div>
 
             <!-- form nascosto -->

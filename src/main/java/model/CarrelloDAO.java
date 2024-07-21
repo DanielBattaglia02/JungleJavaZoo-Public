@@ -16,7 +16,7 @@ public class CarrelloDAO
         connessione = new Connessione();
     }
 
-    public Carrello visualizzaTutto(int IDc)
+    public Carrello visualizzaTutto(int IDu)
     {
         Carrello carrello = new Carrello();
 
@@ -27,7 +27,7 @@ public class CarrelloDAO
         try
         {
             PreparedStatement statement = connessione.getConnection().prepareStatement(query);
-            statement.setInt(1, IDc);
+            statement.setInt(1, IDu);
             ResultSet resultSet = statement.executeQuery();     //quando usi select, si usa executequery
 
             while (resultSet.next())

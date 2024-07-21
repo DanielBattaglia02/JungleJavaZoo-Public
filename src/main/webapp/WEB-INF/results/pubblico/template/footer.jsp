@@ -22,7 +22,8 @@
             <div class="input-newsletter">
                 <form method="post" action="visualizza-servlet-pubblico">
                     <input type="hidden" name="pageName" value="verifica">
-                    <input type="email" name="email" id="email">
+                    <label for="e-mail" style="float:left;">E-mail</label>
+                    <input id="e-mail" type="email" name="email" id="email">
                     <input type="submit" value="INVIA">
                 </form>
             </div>

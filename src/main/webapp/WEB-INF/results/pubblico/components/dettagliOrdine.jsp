@@ -51,9 +51,9 @@
     </table>
 
     <div align="center">
-        <form action="visualizza-loggato" method="post">
+        <form action="PDF-servlet" method="post">
             <input type="hidden" name="pageName" value="scaricaPDF">
-            <input type="hidden" name="ID" value="<%= IDo %>">
+            <input type="hidden" name="IDo" value="<%= IDo %>">
             <input class="bottone-cont" type="submit" value="Scarica PDF">
         </form>
     </div>

@@ -8,7 +8,7 @@ import jakarta.servlet.http.HttpSession;
 
 import java.io.IOException;
 
-@WebFilter(filterName = "FiltroSessionePubblico", urlPatterns = {"/visualizza-loggato", "/logout-servlet-pubblico"})
+@WebFilter(filterName = "FiltroSessionePubblico", urlPatterns = {"/visualizza-loggato", "/logout-servlet-pubblico", "/PDF-servlet"})
 public class FiltroSessionePubblico implements Filter
 {
     public void doFilter(ServletRequest request, ServletResponse response, FilterChain chain)

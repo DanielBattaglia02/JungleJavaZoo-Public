@@ -75,8 +75,8 @@
                     <td>${dettaglio.quantita}</td>
                     <form action="visualizza-servlet-pubblico" method="post">
                         <td>
-                            <input type="hidden" name="pageName" value="rimuoviDettaglio">
-                            <input type="hidden" name="ID" value="${dettaglio}">
+                            <input type="hidden" name="pageName" value="rimuoviDettaglioCarrello">
+                            <input type="hidden" name="ID" value="${dettaglio.ID}">
                             <input class="form-rimuovi" type="submit" value="Rimuovi">
                         </td>
                     </form>
@@ -97,7 +97,7 @@
                     <td>${dettaglio.quantita}</td>
                     <form action="visualizza-servlet-pubblico" method="post">
                         <td>
-                            <input type="hidden" name="pageName" value="rimuoviDettaglio">
+                            <input type="hidden" name="pageName" value="rimuoviDettaglioCarrello">
                             <input type="hidden" name="ID" value="${dettaglio.ID}">
                             <input class="form-rimuovi" type="submit" value="Rimuovi">
                         </td>
@@ -110,6 +110,10 @@
         %>
 
     </table>
+
+    <div class="note">
+        <p>*I biglietti non saranno rimborsabili in seguito all'acquisto. Dopo aver effettuato l'ordine, è possibile scaricare i biglietti dalla propria area riservata.</p>
+    </div>
 
     <div align="center">
         <form action="visualizza-servlet-pubblico" method="post">

@@ -47,7 +47,7 @@
 }
 
 .footer-container .newsletter-container .input-newsletter input[type=submit]:hover{;
-    background-color: #d28901;
+    opacity: 0.8;
     cursor: pointer;
 }
 
