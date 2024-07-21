@@ -30,9 +30,12 @@
     }
 %>
 
+<!DOCTYPE html>
+<html lang="it">
 <html>
 <head>
 
+    <meta charset="UTF-8">
     <title>Modulo di registrazione</title>
     <link rel="stylesheet" href="${pageContext.request.contextPath}/css/pubblico/components/registrazione.css" type="text/css">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">

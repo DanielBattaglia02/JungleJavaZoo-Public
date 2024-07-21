@@ -1,8 +1,12 @@
 <%@ page contentType="text/html;charset=UTF-8" language="java" %>
 <%@ taglib uri="http://java.sun.com/jsp/jstl/core" prefix="c" %>
 
+<!DOCTYPE html>
+<html lang="it">
 <html>
 <head>
+
+    <meta charset="UTF-8">
     <title>Lista habitat</title>
     <link rel="stylesheet" href="${pageContext.request.contextPath}/css/pubblico/components/animale.css" type="text/css">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">

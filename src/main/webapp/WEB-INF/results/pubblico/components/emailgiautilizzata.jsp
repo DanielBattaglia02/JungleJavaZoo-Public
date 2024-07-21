@@ -1,8 +1,11 @@
 <%@ page contentType="text/html;charset=UTF-8" language="java" %>
 
+<!DOCTYPE html>
+<html lang="it">
 <html>
 <head>
 
+    <meta charset="UTF-8">
     <title>Email già utilizzata</title>
     <link rel="stylesheet" href="${pageContext.request.contextPath}/css/pubblico/components/emailgiautilizzata.css" type="text/css">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">

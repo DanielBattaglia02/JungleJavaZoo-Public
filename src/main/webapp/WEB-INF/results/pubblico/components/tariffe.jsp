@@ -3,6 +3,8 @@
 <%@ page import="java.util.List" %>
 <%@ page import="model.Biglietto" %>
 
+<!DOCTYPE html>
+<html lang="it">
 <html>
 <head>
     <meta charset="UTF-8">

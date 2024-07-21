@@ -14,7 +14,7 @@ public class Connessione
         {
             Class.forName("com.mysql.cj.jdbc.Driver").newInstance();
             String url = "jdbc:mysql://localhost:3306/zoo";
-            this.con = DriverManager.getConnection(url, "root", "basidati23");
+            this.con = DriverManager.getConnection(url, "root", "studentiTSW");
             System.out.println("Connessione avvenuta \n");
         }
         catch (Exception var2)

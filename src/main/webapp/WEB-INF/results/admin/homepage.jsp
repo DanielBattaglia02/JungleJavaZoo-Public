@@ -3,10 +3,13 @@
 <%
     String PageN = request.getParameter("pageName");
 %>
+
 <!DOCTYPE html>
+<html lang="it">
 <html>
 <head>
 
+    <meta charset="UTF-8">
     <title>Homepage admin</title>
     <link rel="stylesheet" href="${pageContext.request.contextPath}/css/admin/template/template.css" type="text/css">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
