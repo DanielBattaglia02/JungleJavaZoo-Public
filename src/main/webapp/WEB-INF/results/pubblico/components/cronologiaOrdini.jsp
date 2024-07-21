@@ -29,6 +29,7 @@
         <th>Note</th>
         <th>Data</th>
         <th>Azione</th>
+        <th>Stato</th>
 
         <c:forEach items="${listaOrdini}" var="ordine">
             <tr>
@@ -43,6 +44,7 @@
                         <input class="form-rimuovi" type="submit" value="Dettagli">
                     </td>
                 </form>
+                <td style="${ordine.usabile == 'usato' ? 'text-decoration: line-through;' : ''}">${ordine.usabile}</td>
             </tr>
         </c:forEach>
     </table>

@@ -198,6 +198,21 @@ public class ModificaServletAdmin extends HttpServlet
 
             request.setAttribute("message", result);
         }
+        else if (pageName.equals("modificaUsabile"))
+        {
+            int IDo = Integer.parseInt(request.getParameter("IDordine"));
+
+            String usabile = request.getParameter("usabile");
+
+            if(usabile.equals("utilizzabile"))
+            {
+                usabile = "usato";
+                OrdineDAO ordineDAO = new OrdineDAO();
+                ordineDAO.modificaUsabile(IDo, usabile);
+            }
+
+            pageName = "ordine";
+        }
 
         RequestDispatcher requestDispatcher = request.getRequestDispatcher("visualizza-servlet-admin?pageName=" + pageName);
         requestDispatcher.forward(request, response);

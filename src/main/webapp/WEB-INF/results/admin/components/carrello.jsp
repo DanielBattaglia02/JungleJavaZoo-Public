@@ -88,7 +88,7 @@
                 <tr>
                     <form id="noteForm" method="post">
                         <td style="width: 500px;">
-                            <textarea id="note" style="width: 100%; padding: 10px;">${carrello.note}</textarea>
+                            <textarea id="note" style="width: 100%; box-sizing: border-box;">${carrello.note}</textarea>
                         <td>
                             <input type="hidden" name="ID" value="${carrello.ID}">
                             <input class="bottone" type="submit" value="Salva">

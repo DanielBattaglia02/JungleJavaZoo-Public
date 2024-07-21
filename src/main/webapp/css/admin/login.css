@@ -3,6 +3,7 @@
 body{
     margin: 0;
     font-family: Arial Black, serif;
+    box-sizing: border-box;
 }
 
 /*****************************************************/
@@ -75,6 +76,7 @@ body{
     width: 96%;
     margin: 0 2% 0 2%;
     float: left;
+    box-sizing: border-box;
 }
 
 .leftside form input[type="submit"]{

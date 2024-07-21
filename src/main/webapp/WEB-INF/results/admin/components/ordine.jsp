@@ -35,6 +35,7 @@
                     <th align="left">Note</th>
                     <th align="left">Data Registrazione</th>
                     <th colspan="1" align="center">Dettagli</th>
+                    <th colspan="1" align="center">Usabile</th>
                 </tr>
                 <c:forEach var="ordine" items="${listaOrdini}">
                     <tr>
@@ -52,6 +53,15 @@
                                 <input type="hidden" name="pageName" value="dettagliOrdine">
                                 <input type="hidden" name="IDordine" value="${ordine.ID}">
                                 <input class="bottone" type="submit" value="Visualizza">
+                            </td>
+                        </form>
+
+                        <form action="modifica-servlet-admin" method="post">
+                            <td>
+                                <input type="hidden" name="pageName" value="modificaUsabile">
+                                <input type="hidden" name="IDordine" value="${ordine.ID}">
+                                <input type="hidden" name="usabile" value="${ordine.usabile}">
+                                <input class="bottone" type="submit" value="${ordine.usabile}" ${ordine.usabile == 'usato' ? 'disabled' : ''}>
                             </td>
                         </form>
 

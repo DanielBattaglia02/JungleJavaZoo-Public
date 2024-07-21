@@ -14,9 +14,9 @@ public class Ordine
     private String cognome_Utente;
     private String username;
     private int IDcarrello;
+    private String usabile;
 
-    public Ordine(int ID, String codice, double costo_Totale, String note, Timestamp data_Registrazione, int IDutente, String nome_Utente, String cognome_Utente, String username, int IDcarrello)
-    {
+    public Ordine(int ID, String codice, double costo_Totale, String note, Timestamp data_Registrazione, int IDutente, String nome_Utente, String cognome_Utente, String username, int IDcarrello) {
         this.ID = ID;
         this.codice = codice;
         this.costo_Totale = costo_Totale;
@@ -27,6 +27,21 @@ public class Ordine
         this.cognome_Utente = cognome_Utente;
         this.username = username;
         this.IDcarrello = IDcarrello;
+        this.usabile = "utilizzabile";
+    }
+
+    public Ordine(int ID, String codice, double costo_Totale, String note, Timestamp data_Registrazione, int IDutente, String nome_Utente, String cognome_Utente, String username, int IDcarrello, String usabile) {
+        this.ID = ID;
+        this.codice = codice;
+        this.costo_Totale = costo_Totale;
+        this.note = note;
+        this.data_Registrazione = data_Registrazione;
+        this.IDutente = IDutente;
+        this.nome_Utente = nome_Utente;
+        this.cognome_Utente = cognome_Utente;
+        this.username = username;
+        this.IDcarrello = IDcarrello;
+        this.usabile = usabile;
     }
 
     public int getID() {
@@ -107,5 +122,13 @@ public class Ordine
 
     public void setIDcarrello(int IDcarrello) {
         this.IDcarrello = IDcarrello;
+    }
+
+    public String getUsabile() {
+        return usabile;
+    }
+
+    public void setUsabile(String usabile) {
+        this.usabile = usabile;
     }
 }

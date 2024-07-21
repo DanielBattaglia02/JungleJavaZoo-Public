@@ -24,7 +24,7 @@
 <body>
 
     <div class="header">
-        <img src="../img/aziendale/scrittaLatoAdmin.png">
+        <img alt="scritta lato admin" src="../img/aziendale/scrittaLatoAdmin.png">
     </div>
 
     <div class="box">
@@ -44,7 +44,7 @@
         </div>
 
         <div class="rightside">
-            <img src="../img/aziendale/logo.png">
+            <img alt="logo junglejavazoo" src="../img/aziendale/logo.png">
         </div>
 
         <%

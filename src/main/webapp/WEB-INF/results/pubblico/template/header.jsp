@@ -33,6 +33,14 @@
 
                 <%
                         }
+                        else
+                        {
+                %>
+
+                <div class="login" onclick="redirectTo('login')">LOGIN</div>
+
+                <%
+                        }
                     }
                     else
                     {

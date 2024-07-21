@@ -22,7 +22,7 @@
 
     <div align="center">
         <form action="visualizza-loggato" method="post">
-            <input type="hidden" name="pageName" value="cronologia ordini">
+            <input type="hidden" name="pageName" value="cronologiaOrdini">
             <input class="bottone-cont" type="submit" value="Raggiungi cronologia ordini">
         </form>
     </div>

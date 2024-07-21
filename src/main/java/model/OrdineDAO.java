@@ -36,8 +36,9 @@ public class OrdineDAO {
                 String cognome = resultSet.getString("u.cognome");
                 String username = resultSet.getString("u.username");
                 int IDcarrello = resultSet.getInt("c.ID");
+                String usabile = resultSet.getString("o.usabile");
 
-                Ordine ordine = new Ordine(ID, codice, costo_Totale, note, dataRegistrazione, IDutente, nome, cognome, username, IDcarrello);
+                Ordine ordine = new Ordine(ID, codice, costo_Totale, note, dataRegistrazione, IDutente, nome, cognome, username, IDcarrello, usabile);
                 ordini.add(ordine);
             }
         }
@@ -161,8 +162,9 @@ public class OrdineDAO {
                 String cognome = resultSet.getString("u.cognome");
                 String username = resultSet.getString("u.username");
                 int IDcarrello = resultSet.getInt("c.ID");
+                String usabile = resultSet.getString("o.usabile");
 
-                Ordine ordine = new Ordine(ID, codice, costo_Totale, note, dataRegistrazione, IDutente, nome, cognome, username, IDcarrello);
+                Ordine ordine = new Ordine(ID, codice, costo_Totale, note, dataRegistrazione, IDutente, nome, cognome, username, IDcarrello, usabile);
                 ordini.add(ordine);
             }
         }
@@ -210,5 +212,36 @@ public class OrdineDAO {
         }
 
         return ordine;
+    }
+
+    public void modificaUsabile(int IDo, String stato)
+    {
+        String query = "UPDATE ordine SET usabile=? WHERE ID=?";
+
+        try
+        {
+            PreparedStatement statement = connessione.getConnection().prepareStatement(query);
+            statement.setString(1, stato);
+            statement.setInt(2, IDo);
+            statement.executeUpdate();
+        }
+        catch (SQLException e)
+        {
+            throw new RuntimeException(e);
+        }
+        finally
+        {
+            if (connessione != null)
+            {
+                try
+                {
+                    connessione.closeConnection();
+                }
+                catch (SQLException e)
+                {
+                    throw new RuntimeException(e);
+                }
+            }
+        }
     }
 }
