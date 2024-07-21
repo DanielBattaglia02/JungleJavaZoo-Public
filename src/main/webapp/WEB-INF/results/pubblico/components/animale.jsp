@@ -17,7 +17,7 @@
 
     <c:forEach var="animale" items="${listaAnimali}">
         <div class="container">
-            <img src="${pageContext.request.contextPath}/img/animali/${animale.img}">
+            <img alt="Un animale del nostro zoo appartenente a questo habitat" src="${pageContext.request.contextPath}/img/animali/${animale.img}">
             <div class="nome">${animale.nome}</div>
         </div>
     </c:forEach>

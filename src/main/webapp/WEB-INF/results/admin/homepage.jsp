@@ -48,7 +48,7 @@
             </ul>
         </div>
         <div class="logo">
-            <a href="${pageContext.request.contextPath}/visualizza-servlet-admin?pageName=dashboard"><img src="${pageContext.request.contextPath}/img/aziendale/logo.png"></a>
+            <a href="${pageContext.request.contextPath}/visualizza-servlet-admin?pageName=dashboard"><img alt="Logo sito" src="${pageContext.request.contextPath}/img/aziendale/logo.png"></a>
         </div>
     </div>
 

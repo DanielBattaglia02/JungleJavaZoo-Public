@@ -22,7 +22,7 @@
             <div class="input-newsletter">
                 <form method="post" action="visualizza-servlet-pubblico">
                     <input type="hidden" name="pageName" value="verifica">
-                    <label for="e-mail" style="float:left;">E-mail</label>
+                    <label for="e-mail" style="float:left;">E-mail</label><br>
                     <input id="e-mail" type="email" name="email" id="email">
                     <input type="submit" value="INVIA">
                 </form>
@@ -61,16 +61,16 @@
         <div class="social-container">
             <div class="box-container">
                 <div class="box">
-                    <img class="icona" src="${pageContext.request.contextPath}/img/social/instagram.png">
+                    <img alt="Instagram" class="icona" src="${pageContext.request.contextPath}/img/social/instagram.png">
                 </div>
                 <div class="box">
-                    <img class="icona" src="${pageContext.request.contextPath}/img/social/facebook.png">
+                    <img alt="Facebook" class="icona" src="${pageContext.request.contextPath}/img/social/facebook.png">
                 </div>
                 <div class="box">
-                    <img class="icona" src="${pageContext.request.contextPath}/img/social/x.png">
+                    <img alt="X" class="icona" src="${pageContext.request.contextPath}/img/social/x.png">
                 </div>
                 <div class="box">
-                    <img class="icona" src="${pageContext.request.contextPath}/img/social/tiktok.png">
+                    <img alt="Tiktok" class="icona" src="${pageContext.request.contextPath}/img/social/tiktok.png">
                 </div>
             </div>
 

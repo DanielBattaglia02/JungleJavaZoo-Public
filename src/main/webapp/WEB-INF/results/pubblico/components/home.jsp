@@ -58,7 +58,7 @@
         <!-- primo contenuto -->
     <div class="main-part-container">
         <div class="img">
-            <img src="${pageContext.request.contextPath}/img/galleria/leone.png">
+            <img alt="Immagine di un leone" src="${pageContext.request.contextPath}/img/galleria/leone.png">
         </div>
         <div class="contenuto">
             <div class="titolo">LE NOVITA'</div>
@@ -74,12 +74,12 @@
     <div class="gallery-container">
         <div class="box1">
             <a>
-                <img src="${pageContext.request.contextPath}/img/galleria/elefante.jpg">
+                <img alt="Immagine di un elefante" src="${pageContext.request.contextPath}/img/galleria/elefante.jpg">
             </a>
         </div>
         <div class="box2">
             <a>
-                <img src="${pageContext.request.contextPath}/img/galleria/lemure.jpg">
+                <img alt="Immagine di un lemure" src="${pageContext.request.contextPath}/img/galleria/lemure.jpg">
             </a>
         </div>
     </div>
@@ -87,7 +87,7 @@
         <!-- secondo contenuto -->
         <div class="main-part-container">
             <div class="img" style="float: right;">
-                <img src="${pageContext.request.contextPath}/img/galleria/lupo.png">
+                <img alt="Immagine di un lupo" src="${pageContext.request.contextPath}/img/galleria/lupo.png">
             </div>
             <div class="contenuto">
                 <div class="titolo">LE NOSTRE TARIFFE</div>
@@ -110,12 +110,12 @@
     <div class="gallery-container">
         <div class="box3">
             <a>
-                <img src="${pageContext.request.contextPath}/img/galleria/aquila.png">
+                <img alt="Immagine di un'aquila" src="${pageContext.request.contextPath}/img/galleria/aquila.png">
             </a>
         </div>
         <div class="box4">
             <a>
-                <img src="${pageContext.request.contextPath}/img/galleria/squalo.png">
+                <img alt="Immagine di uno squalo" src="${pageContext.request.contextPath}/img/galleria/squalo.png">
             </a>
         </div>
     </div>
@@ -123,7 +123,7 @@
             <!--terzo contenuto -->
         <div class="main-part-container">
             <div class="img">
-                <img src="${pageContext.request.contextPath}/img/galleria/tucano.png">
+                <img alt="Immagine di un tucano" src="${pageContext.request.contextPath}/img/galleria/tucano.png">
             </div>
             <div class="contenuto">
                 <div class="titolo">COME CONTATTARCI</div>

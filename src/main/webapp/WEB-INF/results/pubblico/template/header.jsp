@@ -18,7 +18,7 @@
         <div class="sezione-user">
             <div class="profilo">
 
-                <img class="icona" src="${pageContext.request.contextPath}/img/user/iconaProfilo.png">
+                <img alt="Icona profilo" class="icona" src="${pageContext.request.contextPath}/img/user/iconaProfilo.png">
 
                 <%
                     HttpSession httpSession = request.getSession();
@@ -50,7 +50,7 @@
 
         <div class="contenitore-navbar">
             <a onclick="redirectTo('home')">
-                <img class="logo" src="${pageContext.request.contextPath}/img/aziendale/logo.png">
+                <img alt="Logo sito" class="logo" src="${pageContext.request.contextPath}/img/aziendale/logo.png">
             </a>
 
             <navbar class="menu1">
