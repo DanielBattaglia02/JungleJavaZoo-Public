@@ -288,4 +288,35 @@ public class DettagliCarrelloDAO
             }
         }
     }
+
+    public void modificaDettaglio(int IDd, int quantita)
+    {
+        String query = "UPDATE dettagli_carrello SET quantita=?, data_Ultima_Modifica=CURRENT_TIMESTAMP() WHERE ID=?";
+
+        try
+        {
+            PreparedStatement statement = connessione.getConnection().prepareStatement(query);
+            statement.setInt(1, quantita);
+            statement.setInt(2, IDd);
+            statement.executeUpdate();
+        }
+        catch (SQLException e)
+        {
+            throw new RuntimeException(e);
+        }
+        finally
+        {
+            if (connessione != null)
+            {
+                try
+                {
+                    connessione.closeConnection();
+                }
+                catch (SQLException e)
+                {
+                    throw new RuntimeException(e);
+                }
+            }
+        }
+    }
 }

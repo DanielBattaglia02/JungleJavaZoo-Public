@@ -387,6 +387,56 @@ public class VisualizzaServletPubblico extends HttpServlet
 
             pageName = "carrello";
         }
+        else if (pageName.equals("modificaDettaglioCarrello"))
+        {
+            int IDd = Integer.parseInt(request.getParameter("IDd"));
+            int quant = Integer.parseInt(request.getParameter("quantita"));
+
+            HttpSession session = request.getSession();
+
+            if(session != null && session.getAttribute("ID") != null && session.getAttribute("ruolo").equals("utente"))
+            {
+                DettagliCarrelloDAO dettagliCarrelloDAO = new DettagliCarrelloDAO();
+                dettagliCarrelloDAO.modificaDettaglio(IDd, quant);
+
+                CarrelloDAO carrelloDAO = new CarrelloDAO();
+
+                int IDu = (Integer) session.getAttribute("ID");
+                Carrello carrello = carrelloDAO.visualizzaTutto(IDu);
+                carrelloDAO.modificaDataUltimoAccesso(IDu);
+                carrelloDAO.chiudiConnessione();
+
+                DettagliCarrelloDAO dettagliCarrelloDAO2 = new DettagliCarrelloDAO();
+                List<DettagliCarrello> dettagliCarrelloList = dettagliCarrelloDAO2.visualizzaTutto(carrello.getID());
+
+                request.setAttribute("dettagli", dettagliCarrelloList);
+                request.setAttribute("carrello", carrello);
+            }
+            else
+            {
+                //Utente non loggato, elimina dalla sessione
+                List<DettagliCarrello> carrelloSessione = (List<DettagliCarrello>) session.getAttribute("carrelloSessione");
+
+                if (carrelloSessione != null)
+                {
+                    for (Iterator<DettagliCarrello> iterator = carrelloSessione.iterator(); iterator.hasNext();)
+                    {
+                        DettagliCarrello dettaglio = iterator.next();
+
+                        if (dettaglio.getID() == IDd)
+                        {
+                            dettaglio.setQuantita(quant);
+                            break;
+                        }
+                    }
+
+                    session.setAttribute("carrelloSessione", carrelloSessione);
+                    request.setAttribute("carrelloSessione", carrelloSessione);
+                }
+            }
+
+            pageName = "carrello";
+        }
 
         RequestDispatcher requestDispatcher = request.getRequestDispatcher("index.jsp?pageName=" + pageName);
         requestDispatcher.forward(request, response);

@@ -94,7 +94,14 @@
                 <tr>
                     <td>${dettaglio.tipo_Biglietto}</td>
                     <td>${dettaglio.costo}</td>
-                    <td>${dettaglio.quantita}</td>
+                    <form action="visualizza-servlet-pubblico" method="post">
+                        <td>
+                            <input type="hidden" name="pageName" value="modificaDettaglioCarrello">
+                            <input type="hidden" name="IDd" value="${dettaglio.ID}">
+                            <input type="number" name="quantita" value="${dettaglio.quantita}" min="1">
+                            <input type="submit" value="Aggiorna">
+                        </td>
+                    </form>
                     <form action="visualizza-servlet-pubblico" method="post">
                         <td>
                             <input type="hidden" name="pageName" value="rimuoviDettaglioCarrello">
