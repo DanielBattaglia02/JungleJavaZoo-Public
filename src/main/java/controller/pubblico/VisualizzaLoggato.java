@@ -36,6 +36,7 @@ public class VisualizzaLoggato extends HttpServlet
             List<Ordine> listaOrdini = ordineDAO.cercaOrdini((Integer) session.getAttribute("ID"));
 
             request.setAttribute("listaOrdini", listaOrdini);
+            request.setAttribute("title", "Lista ordini");
         }
         else if (pageName.equals("dettagliOrdine"))
         {
@@ -47,6 +48,11 @@ public class VisualizzaLoggato extends HttpServlet
             request.setAttribute("listaDettagli", listaDettagli);
             request.setAttribute("IDordine", IDo);
             request.setAttribute("IDordine", IDo);
+            request.setAttribute("title", "Dettagli ordine");
+        }
+        else if (pageName.equals("areaRiservata"))
+        {
+            request.setAttribute("title", "Area riservata");
         }
 
         RequestDispatcher requestDispatcher = request.getRequestDispatcher("index.jsp?pageName=" + pageName);

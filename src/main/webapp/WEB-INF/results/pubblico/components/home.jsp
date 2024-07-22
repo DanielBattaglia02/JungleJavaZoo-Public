@@ -63,7 +63,7 @@
         <div class="contenuto">
             <div class="titolo">LE NOVITA'</div>
             <div class="descrizione">
-                Benvenuti sul sito di <b>JungleJavaZoo</b>. L'apertura della struttura è da destinarsi a nuova data,
+                Benvenuto sul sito di <b>JungleJavaZoo</b>. L'apertura della struttura è da destinarsi a nuova data,
                 ma siamo all'opera per la sua costruzione. Nel frattempo ti auguriamo una buona navigazione sulla
                 nostro sito.
             </div>
@@ -93,8 +93,7 @@
                 <div class="titolo">LE NOSTRE TARIFFE</div>
                 <div class="descrizione">
                     Accedendo al nostro tariffario ti sarà possibile conoscere le nostre
-                    offerte e tutte le politiche che le riguardano. Ricordarti
-                    che periodicamente ci saranno tariffe speciali in giorni caratteristici.
+                    offerte e tutte le politiche che le riguardano.
                     Visitando la pagina potrai anche acquistare i biglietti.
                 </div>
                 <div class="input" onclick="raggiungiTariffe()">SCOPRI TARIFFE</div>
@@ -140,30 +139,8 @@
             </div>
         </div>
 
-        <!-- calendario -->
-    <div class="calendar-container">
-        <div class="month">
-            <ul>
-                <li class="prev" id="prev">&#10094;</li>
-                <li class="next" id="next">&#10095;</li>
-                <li id="month-year"></li>
-            </ul>
-        </div>
-        <ul class="weekdays">
-            <li>Lun</li>
-            <li>Mar</li>
-            <li>Mer</li>
-            <li>Gio</li>
-            <li>Ven</li>
-            <li>Sab</li>
-            <li>Dom</li>
-        </ul>
-        <ul class="days" id="days">
-            <!-- I giorni verranno generati dinamicamente con JavaScript -->
-        </ul>
-    </div>
 
-    <script src="${pageContext.request.contextPath}/js/calendar.js"></script>
+
     <script src="${pageContext.request.contextPath}/js/slideshow.js"></script>
 
         <!-- script per adattare le immagini dei galleria-container -->

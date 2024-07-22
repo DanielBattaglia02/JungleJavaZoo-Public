@@ -66,10 +66,10 @@
         <label>Sesso:</label>
         <div class="radio-group">
             <label for="uomo">
-                <input type="radio" id="uomo" name="sesso" value="uomo" required> Uomo
+                <input type="radio" id="uomo" name="sesso" value="uomo" required>Uomo
             </label>
             <label for="donna">
-                <input type="radio" id="donna" name="sesso" value="donna" required> Donna
+                <input type="radio" id="donna" name="sesso" value="donna" required>Donna
             </label>
         </div>
 
@@ -80,7 +80,7 @@
         <input type="password" name="password" id="password" pattern="(?=.*\d)(?=.*[a-z])(?=.*[A-Z])(?=.*[!?@_.,;:%$=']).{8,}" title="Di lunghezza minima pari a 8, deve contenere una lettera maiuscola, minuscola, un numero e un carattere speciale tra !?@_.,;:%$='" required>
 
         <label>
-            <input type="checkbox" name="terms" required> Accetto termini e condizioni
+            <input type="checkbox" name="terms" required> Accetta termini e condizioni
         </label>
 
         <button type="submit">Conferma</button>

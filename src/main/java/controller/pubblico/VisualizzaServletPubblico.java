@@ -36,6 +36,7 @@ public class VisualizzaServletPubblico extends HttpServlet
             if (dao.controllaEmail(email))
             {
                 pageName = "emailgiautilizzata";
+                request.setAttribute("title", "pagina notifica email già utilizzata");
             }
             else
             {
@@ -46,6 +47,8 @@ public class VisualizzaServletPubblico extends HttpServlet
 
                 EmailSender emailSender = new EmailSender();
                 emailSender.InviaOtpEmail(email, otp, request);
+
+                request.setAttribute("title", "verifica email registrazione");
             }
         }
         else if (pageName.equals("verificaOTP"))
@@ -76,6 +79,7 @@ public class VisualizzaServletPubblico extends HttpServlet
 
                         pageName = "login";
                         request.setAttribute("message", result);
+                        request.setAttribute("title", "login");
                     }
                     catch (ParseException e)
                     {
@@ -86,6 +90,7 @@ public class VisualizzaServletPubblico extends HttpServlet
                 {
                     pageName = "login";
                     request.setAttribute("message", "5");
+                    request.setAttribute("title", "verifica email registrazione");
                 }
 
                 session.removeAttribute("email");
@@ -107,10 +112,12 @@ public class VisualizzaServletPubblico extends HttpServlet
                     emailSender.emailDiBenveutoSingolo(email, request);
 
                     pageName = "verificaRiuscita";
+                    request.setAttribute("title", "verifica riuscita");
                 }
                 else
                 {
                     pageName = "verificaFallita";
+                    request.setAttribute("title", "verifica fallita");
                 }
 
                 // Rimozione degli attributi dalla sessione
@@ -129,6 +136,8 @@ public class VisualizzaServletPubblico extends HttpServlet
                 session.removeAttribute("otp");
                 session.removeAttribute("email");
             }
+
+            request.setAttribute("title", "Homepage");
         }
         else if (pageName.equals("invioContatto"))
         {
@@ -140,6 +149,8 @@ public class VisualizzaServletPubblico extends HttpServlet
 
             EmailSender emailSender = new EmailSender();
             emailSender.inviaEmailContatto(nome, cognome, email, oggetto, testo);
+
+            request.setAttribute("title", "Invio contatto");
         }
         else if (pageName.equals("login"))
         {
@@ -149,15 +160,8 @@ public class VisualizzaServletPubblico extends HttpServlet
             {
                 request.setAttribute("error", error);
             }
-        }
-        else if (pageName.equals("areaPersonale"))
-        {
-            HttpSession session = request.getSession();
 
-            if(session==null || session.getAttribute("ID")!=null)
-            {
-                pageName = "login";
-            }
+            request.setAttribute("title", "Login");
         }
         else if (pageName.equals("registrazioneEffettuata"))
         {
@@ -194,17 +198,20 @@ public class VisualizzaServletPubblico extends HttpServlet
                     emailSender.InviaOtpEmail(email, otp, request);
 
                     pageName = "verifica";
+                    request.setAttribute("title", "Verifica");
                 }
                 else
                 {
                     pageName = "registrazione";
                     request.setAttribute("message", "2");
+                    request.setAttribute("title", "Registrazione");
                 }
             }
             else
             {
                 pageName = "registrazione";
                 request.setAttribute("message", "1");
+                request.setAttribute("title", "Registrazione");
             }
         }
         else if (pageName.equals("habitat"))
@@ -213,6 +220,7 @@ public class VisualizzaServletPubblico extends HttpServlet
             List<Habitat> listaHabitat = habitatDAO.visualizzaTutto();
 
             request.setAttribute("listaHabitat", listaHabitat);
+            request.setAttribute("title", "Habitat");
         }
         else if (pageName.equals("animale"))
         {
@@ -221,6 +229,7 @@ public class VisualizzaServletPubblico extends HttpServlet
             List<Animale> listaAnimali = animaleDAO.visualizzaAnimaliHabitat(ID);
 
             request.setAttribute("listaAnimali", listaAnimali);
+            request.setAttribute("title", "Animali");
         }
         else if (pageName.equals("shop"))
         {
@@ -283,6 +292,7 @@ public class VisualizzaServletPubblico extends HttpServlet
                 }
 
                 request.setAttribute("message", "1");
+                request.setAttribute("title", "Shop");
             }
         }
         else if (pageName.equals("carrello"))
@@ -308,6 +318,8 @@ public class VisualizzaServletPubblico extends HttpServlet
             {
                 request.setAttribute("carrelloSessione", (List<DettagliCarrello>) session.getAttribute("carrelloSessione"));
             }
+
+            request.setAttribute("title", "Carrello");
         }
         else if (pageName.equals("acquista"))
         {
@@ -329,10 +341,12 @@ public class VisualizzaServletPubblico extends HttpServlet
                 carrelloDAO.chiudiConnessione();
 
                 pageName = "carrello";
+                request.setAttribute("title", "Carrello");
             }
             else
             {
                 pageName = "login";
+                request.setAttribute("title", "Login");
             }
         }
         else if (pageName.equals("rimuoviDettaglioCarrello"))
@@ -386,6 +400,7 @@ public class VisualizzaServletPubblico extends HttpServlet
             }
 
             pageName = "carrello";
+            request.setAttribute("title", "Carrello");
         }
         else if (pageName.equals("modificaDettaglioCarrello"))
         {
@@ -436,6 +451,19 @@ public class VisualizzaServletPubblico extends HttpServlet
             }
 
             pageName = "carrello";
+            request.setAttribute("title", "Carrello");
+        }
+        else if (pageName.equals("chiSiamo"))
+        {
+            request.setAttribute("title", "Chi siamo");
+        }
+        else if (pageName.equals("contattaci"))
+        {
+            request.setAttribute("title", "Contattaci");
+        }
+        else if (pageName.equals("tariffe"))
+        {
+            request.setAttribute("title", "Tariffe");
         }
 
         RequestDispatcher requestDispatcher = request.getRequestDispatcher("index.jsp?pageName=" + pageName);

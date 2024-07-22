@@ -74,3 +74,28 @@ document.addEventListener('DOMContentLoaded', function () {
 
     generateCalendar(currentMonth, currentYear);
 });
+
+/*
+        <!-- calendario -->
+    <div class="calendar-container">
+        <div class="month">
+            <ul>
+                <li class="prev" id="prev">&#10094;</li>
+                <li class="next" id="next">&#10095;</li>
+                <li id="month-year"></li>
+            </ul>
+        </div>
+        <ul class="weekdays">
+            <li>Lun</li>
+            <li>Mar</li>
+            <li>Mer</li>
+            <li>Gio</li>
+            <li>Ven</li>
+            <li>Sab</li>
+            <li>Dom</li>
+        </ul>
+        <ul class="days" id="days">
+            <!-- I giorni verranno generati dinamicamente con JavaScript -->
+        </ul>
+    </div>
+ */

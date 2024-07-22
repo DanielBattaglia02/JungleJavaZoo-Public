@@ -19,6 +19,7 @@
         <div class="container">
             <img alt="Un animale del nostro zoo appartenente a questo habitat" src="${pageContext.request.contextPath}/img/animali/${animale.img}">
             <div class="nome">${animale.nome}</div>
+            <div class="descrizione">${animale.note}</div>
         </div>
     </c:forEach>
 

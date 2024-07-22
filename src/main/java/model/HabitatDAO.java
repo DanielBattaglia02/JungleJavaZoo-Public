@@ -20,7 +20,8 @@ public class HabitatDAO {
                         "LEFT JOIN animale a on h.id = a.idhabitat " +
                         "JOIN area ar ON h.IDarea = ar.ID " +
                         "JOIN specie s ON h.IDspecie = s.ID " +
-                        "group by h.id";
+                        "group by h.id " +
+                        "order by h.id";
 
         try
         {
