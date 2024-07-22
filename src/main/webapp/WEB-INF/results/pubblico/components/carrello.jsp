@@ -10,7 +10,7 @@
 <html>
 <head>
 
-    <meta charset="UTF-8">
+    <meta charset="UTF-8" name="descrtiption" content="Questo è il carrello del sito dove si possono acquistare i biglietti per la visita allo zoo">
     <title>CARRELLO</title>
     <link rel="stylesheet" href="${pageContext.request.contextPath}/css/pubblico/components/carrello.css" type="text/css">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">

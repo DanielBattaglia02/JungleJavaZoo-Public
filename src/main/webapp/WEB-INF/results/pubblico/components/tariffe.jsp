@@ -7,7 +7,7 @@
 <html lang="it">
 <html>
 <head>
-    <meta charset="UTF-8">
+    <meta charset="UTF-8" name="description" content="In questa pagina vengono visualizzate tutte le tariffe dei biglietti">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Tariffe</title>
     <link rel="stylesheet" href="${pageContext.request.contextPath}/css/pubblico/components/tariffe.css" type="text/css">

@@ -10,7 +10,7 @@
 <html>
 <head>
 
-    <meta charset="UTF-8">
+    <meta charset="UTF-8" name="description" content="Questa pagina serve per la gestione degli habitat da parte degli admin, con possibilità di aggiungere, modificare ed eliminare habitat dal sito">
     <title>Gestione habitat</title>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="${pageContext.request.contextPath}/css/admin/components/habitat.css" type="text/css">

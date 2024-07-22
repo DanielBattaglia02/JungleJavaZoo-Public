@@ -6,7 +6,7 @@
 <html>
 <head>
 
-    <meta charset="UTF-8">
+    <meta charset="UTF-8" name="description" content="Questa pagina permette la modifica di una specie presente nel sito">
     <title>Modifica specie</title>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="${pageContext.request.contextPath}/css/admin/components/modificaSpecie.css" type="text/css">

@@ -6,7 +6,7 @@
 <html>
 <head>
 
-    <meta charset="UTF-8">
+    <meta charset="UTF-8" name="descrtiption" content="Questa pagina mostra la lista di tutti gli ordini effettuati dagli utenti">
     <title>Lista ordini</title>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="${pageContext.request.contextPath}/css/admin/components/ordine.css" type="text/css">

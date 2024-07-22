@@ -5,7 +5,7 @@
 <html>
 <head>
 
-    <meta charset="UTF-8">
+    <meta charset="UTF-8" name="descrtiption" content="In quesat pagina è presente un form da compilare per contattare gli admin del sito e chiedere informazioni di ogni tipo">
     <title>Contattaci</title>
     <link rel="stylesheet" href="${pageContext.request.contextPath}/css/pubblico/components/contattaci.css" type="text/css">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">

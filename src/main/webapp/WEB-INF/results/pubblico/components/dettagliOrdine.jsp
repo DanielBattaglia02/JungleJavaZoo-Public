@@ -10,7 +10,7 @@
 <html>
 <head>
 
-    <meta charset="UTF-8">
+    <meta charset="UTF-8" name="descrtiption" content="Questa pagina permette all'utente di visualizzare i dettagli del proprio ordine">
     <title>Dettagli ordine</title>
     <link rel="stylesheet" href="${pageContext.request.contextPath}/css/pubblico/components/dettagliOrdine.css" type="text/css">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">

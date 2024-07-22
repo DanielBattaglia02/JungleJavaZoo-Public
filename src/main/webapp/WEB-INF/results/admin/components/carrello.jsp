@@ -22,7 +22,7 @@
 <html>
 <head>
 
-    <meta charset="UTF-8">
+    <meta charset="UTF-8" name="description" content="Questa pagina serve per la gestione del carrello degli utenti da parte degli admin, con possibilità di aggiungere elementi al carrello, salvare delle note all'ordine ed effettuare l'ordine">
     <title>Gestione Carrello</title>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="${pageContext.request.contextPath}/css/admin/components/carrello.css" type="text/css">

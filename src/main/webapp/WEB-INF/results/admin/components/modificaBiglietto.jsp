@@ -6,7 +6,7 @@
 <html>
 <head>
 
-    <meta charset="UTF-8">
+    <meta charset="UTF-8" name="description" content="Questa pagina permette la modifica ad un biglietto del sito">
     <title>Modifica biglietto</title>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="${pageContext.request.contextPath}/css/admin/components/modificaBiglietto.css" type="text/css">

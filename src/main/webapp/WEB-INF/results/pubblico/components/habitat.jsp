@@ -6,7 +6,7 @@
 <html>
 <head>
 
-    <meta charset="UTF-8">
+    <meta charset="UTF-8" name="descrtiption" content="In questa pagina si possono visualizzare tutti gli habitat disponibili e visitabili al nostro zoo">
     <title>Lista habitat</title>
     <link rel="stylesheet" href="${pageContext.request.contextPath}/css/pubblico/components/habitat.css" type="text/css">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">

@@ -10,7 +10,7 @@
 <html>
 <head>
 
-    <meta charset="UTF-8">
+    <meta charset="UTF-8" name="descrtiption" content="Questa pagina serve per la gestione delle specie del sito, permette di inserire, modificare e rimuovere una specie dal sito">
     <title>Gestione specie</title>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="${pageContext.request.contextPath}/css/admin/components/specie.css" type="text/css">

@@ -12,7 +12,7 @@
 <html>
 <head>
 
-    <meta charset="UTF-8">
+    <meta charset="UTF-8" name="description" content="Questa pagina permette l'aggiunta di una email alla newsletter del sito">
     <title>Inserimento Newsletter</title>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="${pageContext.request.contextPath}/css/admin/components/inserisciNewsletter.css" type="text/css">

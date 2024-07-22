@@ -5,7 +5,7 @@
 <html>
 <head>
 
-    <meta charset="UTF-8">
+    <meta charset="UTF-8" name="descrtiption" content="Questo è il footer della pagina che presenza i collegamenti a tutto il resto del sito e il campo perl'iscrizione alla newsletter">
     <title>Footer</title>
     <link rel="stylesheet" href="${pageContext.request.contextPath}/css/pubblico/template/footer.css" type="text/css">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">

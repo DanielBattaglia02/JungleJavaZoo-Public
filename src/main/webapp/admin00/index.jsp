@@ -15,7 +15,7 @@
 <html>
 <head>
 
-    <meta charset="UTF-8">
+    <meta charset="UTF-8" name="description" content="Questa pagina serve per fare il log-in per gli amministratori del sito">
     <title>Pagina di login per gli amministratori</title>
     <link rel="stylesheet" href="../css/admin/login.css" type="text/css">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">

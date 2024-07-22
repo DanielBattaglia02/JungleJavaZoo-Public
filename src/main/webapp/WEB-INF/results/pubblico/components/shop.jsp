@@ -10,7 +10,7 @@
 <html>
 <head>
 
-    <meta charset="UTF-8">
+    <meta charset="UTF-8" name="description" content="Questa è la pagina di shop del sito, server per visualizzare e inserire i biglietti che si vogliono acquistare al carrello">
     <title>SHOP</title>
     <link rel="stylesheet" href="${pageContext.request.contextPath}/css/pubblico/components/shop.css" type="text/css">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">

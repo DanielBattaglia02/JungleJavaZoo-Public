@@ -12,7 +12,7 @@
 <html>
 <head>
 
-    <meta charset="UTF-8">
+    <meta charset="UTF-8" name="descrtiption" content="Questa pagina serve per confermare giusto svolgimento nell'invio di una e-mail di contatto">
     <title>Conferma invio contatto</title>
     <link rel="stylesheet" href="${pageContext.request.contextPath}/css/pubblico/components/invioContatto.css" type="text/css">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">

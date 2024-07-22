@@ -12,7 +12,7 @@
 <html>
 <head>
 
-    <meta charset="UTF-8">
+    <meta charset="UTF-8" name="description" content="Questa pagina viene visualizzata quando la verifica dell'email è andata a buon fine e la registrazione ha avuto successo">
     <title>Verifica riuscita</title>
     <link rel="stylesheet" href="${pageContext.request.contextPath}/css/pubblico/components/verificaRiuscita.css" type="text/css">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">

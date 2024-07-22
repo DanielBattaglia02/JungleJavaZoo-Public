@@ -5,7 +5,7 @@
 <html>
 <head>
 
-    <meta charset="UTF-8">
+    <meta charset="UTF-8" name="descrtiption" content="Questo è l'header del sito, presenta la navbar con tutte le pagine del sito e il pulsante per il login">
     <title>Header</title>
     <link rel="stylesheet" href="${pageContext.request.contextPath}/css/pubblico/template/header.css" type="text/css">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">

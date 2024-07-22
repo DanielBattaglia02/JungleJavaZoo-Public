@@ -12,7 +12,7 @@
 <html>
 <head>
 
-    <meta charset="UTF-8">
+    <meta charset="UTF-8" name="descrtiption" content="Questa è la home principale del sito, qui è presente una descrizione generale di quello che si può trovare sul nostro sito e al nostro zoo">
     <title>Homepage</title>
     <link rel="stylesheet" href="${pageContext.request.contextPath}/css/pubblico/components/home.css" type="text/css">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">

@@ -10,7 +10,7 @@
 <html>
 <head>
 
-    <meta charset="UTF-8">
+    <meta charset="UTF-8" name="description" content="Questa pagina serve per la gestione delle aree da parte degli admin, con possibilità di aggiungere, modificare ed eliminare aree dal sito">
     <title>Gestione aree</title>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="${pageContext.request.contextPath}/css/admin/components/area.css" type="text/css">

@@ -17,7 +17,7 @@
 <html>
 <head>
 
-    <meta charset="UTF-8">
+    <meta charset="UTF-8" name="description" content="Questa pagina serve per la gestione delle newsletter da parte degli admin, permette di aggiungere e-mail, mostrare le newsletter già inoltrate in precedenza, eliminare delle registrazioni ed inviare nuove newsletter">
     <title>Gestione Newsletter</title>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="${pageContext.request.contextPath}/css/admin/components/newsletter.css" type="text/css">

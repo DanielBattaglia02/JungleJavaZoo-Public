@@ -35,7 +35,7 @@
 <html>
 <head>
 
-    <meta charset="UTF-8">
+    <meta charset="UTF-8" name="descrtiption" content="Questa pagina serve per fare la registrazione al sito qualora non si avesse già un account registrato">
     <title>Modulo di registrazione</title>
     <link rel="stylesheet" href="${pageContext.request.contextPath}/css/pubblico/components/registrazione.css" type="text/css">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">

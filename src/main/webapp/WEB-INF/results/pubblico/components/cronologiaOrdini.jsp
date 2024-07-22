@@ -6,7 +6,7 @@
 <html>
 <head>
 
-    <meta charset="UTF-8">
+    <meta charset="UTF-8" name="descrtiption" content="Questa pagina all'interno dell'area riservata permette all'utente loggato di visualizzare la cronologia dei suoi ordini">
     <title>Cronologia ordini</title>
     <link rel="stylesheet" href="${pageContext.request.contextPath}/css/pubblico/components/cronologiaOrdini.css" type="text/css">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">

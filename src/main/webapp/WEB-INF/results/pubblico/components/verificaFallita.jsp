@@ -12,7 +12,7 @@
 <html>
 <head>
 
-    <meta charset="UTF-8">
+    <meta charset="UTF-8" name="description" content="Questa pagina viene visualizzata quando la verifica dell'email non è andata a buon fine">
     <title>Verifica fallita</title>
     <link rel="stylesheet" href="${pageContext.request.contextPath}/css/pubblico/components/verificaFallita.css" type="text/css">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
