@@ -17,7 +17,6 @@
         pageName = "/WEB-INF/results/pubblico/components/" + pageName +".jsp";
         title = request.getParameter("title");
     }
-
 %>
 
 <!DOCTYPE html>

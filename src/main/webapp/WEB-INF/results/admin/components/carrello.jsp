@@ -240,7 +240,7 @@
             event.preventDefault(); // Prevenire l'invio standard del modulo
 
             var xhr = new XMLHttpRequest();
-            xhr.open('POST', 'chiamate-ajax', true); // Cambia l'URL in base al tuo endpoint
+            xhr.open('POST', 'chiamate-ajax', true);
             xhr.setRequestHeader('Content-Type', 'application/x-www-form-urlencoded');
 
             xhr.onreadystatechange = function() {

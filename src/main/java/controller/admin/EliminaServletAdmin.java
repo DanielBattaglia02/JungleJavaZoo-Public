@@ -56,6 +56,7 @@ public class EliminaServletAdmin extends HttpServlet
                             break;
                         }
                     }
+
                     if (bigliettoDaRimuovere != null)
                     {
                         biglietti.remove(bigliettoDaRimuovere);

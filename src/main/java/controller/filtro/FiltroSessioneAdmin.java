@@ -19,9 +19,9 @@ public class FiltroSessioneAdmin implements Filter
 
             /*dopo il logout, non si potrà più accedere alle pagine protette poichè non saranno
             memorizzate nella cache del browser*/
-        httpResponse.setHeader("Cache-Control", "no-cache, no-store, must-revalidate"); // HTTP 1.1
-        httpResponse.setHeader("Pragma", "no-cache"); // HTTP 1.0
-        httpResponse.setDateHeader("Expires", 0); // Proxies
+        httpResponse.setHeader("Cache-Control", "no-cache, no-store, must-revalidate");
+        httpResponse.setHeader("Pragma", "no-cache");
+        httpResponse.setDateHeader("Expires", 0);
 
             /*Controlla se l'utente ha una sessione attiva*/
         HttpSession session = httpRequest.getSession();
