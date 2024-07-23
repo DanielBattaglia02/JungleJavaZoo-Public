@@ -102,6 +102,7 @@ body {
     animation-duration: 1.5s;
 }
 
+/*Questa animazione cambia gradualmente l'opacità di un elemento, creando un effetto di dissolvenza*/
 @keyframes fade {
     from {opacity: .4}
     to {opacity: 1}

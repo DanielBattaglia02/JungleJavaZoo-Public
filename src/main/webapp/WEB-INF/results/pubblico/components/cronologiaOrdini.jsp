@@ -26,7 +26,6 @@
     <table>
         <th>Codice</th>
         <th>Costo totale</th>
-        <th>Note</th>
         <th>Data</th>
         <th>Azione</th>
         <th>Stato</th>
@@ -35,7 +34,6 @@
             <tr>
                 <td>${ordine.codice}</td>
                 <td>${ordine.costo_Totale}</td>
-                <td>${ordine.note}</td>
                 <td>${ordine.data_Registrazione}</td>
                 <form action="visualizza-loggato" method="post">
                     <td>

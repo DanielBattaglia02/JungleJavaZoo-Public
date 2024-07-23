@@ -59,6 +59,7 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/crypto-js/4.1.1/crypto-js.min.js"></script>
 
 <script>
+        /*controllo vecchia password*/
     document.getElementById('vecchia-pass').addEventListener('input', function() {
         var password = this.value.trim();
         var feedbackIcon = document.getElementById('vecchia-pass-feedback');
@@ -84,6 +85,7 @@
     document.getElementById('nuova-pass').addEventListener('input', checkPasswordMatch);
     document.getElementById('nuova-pass2').addEventListener('input', checkPasswordMatch);
 
+        /*controllo delle due nuove password*/
     function checkPasswordMatch() {
         var newPassword = document.getElementById('nuova-pass').value.trim();
         var repeatPassword = document.getElementById('nuova-pass2').value.trim();

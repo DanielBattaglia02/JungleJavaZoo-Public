@@ -72,8 +72,6 @@ public class LoginServletPubblico extends HttpServlet
 
                     pageName = "home";
                 }
-
-
             }
             else
             {

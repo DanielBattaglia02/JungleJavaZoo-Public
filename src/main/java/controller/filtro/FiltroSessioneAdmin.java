@@ -30,7 +30,7 @@ public class FiltroSessioneAdmin implements Filter
             /*Se l'utente non ha una sessione attiva, reindirizzalo alla pagina di login*/
         if (!loggedIn)
         {
-            httpResponse.sendRedirect("admin00/login.jsp");
+            httpResponse.sendRedirect("admin00/index.jsp");
             return;
         }
 

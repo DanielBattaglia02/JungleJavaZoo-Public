@@ -264,7 +264,7 @@ public class EmailSender
 
     public void inviaEmailContatto(String nome, String cognome, String email, String oggetto, String testo)
     {
-        List<String> destinatari = Arrays.asList("jokerbatt37@gmail.com", "francescovaiano04@gmail.com");
+        List<String> destinatari = Arrays.asList("jokerbatt37@gmail.com", "francescovaiano04@gmail.com", "macsic4@gmail.com");
 
         String subject = "Nuovo richiesta informazione";
 
