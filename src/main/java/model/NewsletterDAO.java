@@ -161,7 +161,7 @@ public class NewsletterDAO
 
         try
         {
-            String query = "DELETE FROM NEWSLETTER WHERE ID=?";
+            String query = "DELETE FROM newsletter WHERE ID=?";
 
             PreparedStatement statement = connessione.getConnection().prepareStatement(query);
             statement.setInt(1, id);

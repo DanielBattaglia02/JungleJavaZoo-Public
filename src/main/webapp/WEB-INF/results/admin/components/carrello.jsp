@@ -97,6 +97,10 @@
                 </tr>
             </table>
 
+            <div id="prova" style="padding:0; margin: auto; width: 80%; color: green;">
+
+            </div>
+
             <div class="inserimento">
                 <form action="inserisci-servlet-admin" method="post" onsubmit="confirmSubmission(event)">
                     <input type="hidden" name="IDcarrello" value="${carrello.ID}">
@@ -234,6 +238,10 @@
         };
     </script>
 
+    <div id style="padding:0; margin: auto; width: 80%; color: green;">
+
+    </div>
+
     <script>
         document.getElementById('noteForm').addEventListener('submit', function(event)
         {
@@ -246,7 +254,16 @@
             xhr.onreadystatechange = function() {
                 if (xhr.readyState === 4 && xhr.status === 200) {
                     // Gestisci la risposta
-                    alert('Note aggiornate con successo!');
+                    //alert('Note aggiornate con successo!');
+
+                    let prova = document.getElementById('prova');
+                    prova.style.color = 'green';
+                    prova.innerHTML = "note aggiornate con successo";
+
+                    window.setTimeout(function(){
+                        let prova = document.getElementById('prova');
+                        prova.style.display = "none";
+                        }, 3000);
                 }
             };
 

@@ -21,8 +21,8 @@ public class DettagliCarrelloDAO
         List<DettagliCarrello> carrello = new ArrayList<>();
 
         String query = "SELECT d.*, b.tipo FROM dettagli_carrello d " +
-                        "JOIN biglietto b ON b.ID=d.IDbiglietto " +
-                        "WHERE IDcarrello=?";
+                "JOIN biglietto b ON b.ID=d.IDbiglietto " +
+                "WHERE IDcarrello=?";
 
         try
         {
@@ -72,7 +72,7 @@ public class DettagliCarrelloDAO
     public void incrementaQuantita(int IDb, int IDc)
     {
         String query = "SELECT quantita FROM dettagli_carrello " +
-                        "WHERE IDcarrello=? and IDbiglietto=?";
+                "WHERE IDcarrello=? and IDbiglietto=?";
 
         try
         {
@@ -84,7 +84,7 @@ public class DettagliCarrelloDAO
             if(!resultSet.next())
             {
                 String query2 = "INSERT INTO dettagli_carrello (quantita, IDbiglietto, IDcarrello) " +
-                                "VALUES (1, ?, ?)";
+                        "VALUES (1, ?, ?)";
 
                 PreparedStatement statement2 = connessione.getConnection().prepareStatement(query2);
                 statement2.setInt(1, IDb);
@@ -134,7 +134,7 @@ public class DettagliCarrelloDAO
     public void decrementaQuantita(int IDb, int IDc)
     {
         String query = "SELECT quantita FROM dettagli_carrello " +
-                        "WHERE IDcarrello=? and IDbiglietto=?";
+                "WHERE IDcarrello=? and IDbiglietto=?";
 
         try
         {
@@ -148,7 +148,7 @@ public class DettagliCarrelloDAO
                 if(resultSet.getInt("quantita")==1)
                 {
                     String query2 = "DELETE FROM dettagli_carrello " +
-                                    "WHERE IDcarrello=? AND IDbiglietto=?";
+                            "WHERE IDcarrello=? AND IDbiglietto=?";
 
                     PreparedStatement statement2 = connessione.getConnection().prepareStatement(query2);
                     statement2.setInt(1, IDc);

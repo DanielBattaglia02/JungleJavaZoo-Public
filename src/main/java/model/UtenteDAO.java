@@ -17,7 +17,7 @@ public class UtenteDAO
     {
         List<Utente> utenti = new ArrayList<>();
 
-        String query = "SELECT u.*, C.ID FROM utente u " +
+        String query = "SELECT u.*, c.ID FROM utente u " +
                         "JOIN carrello c on c.IDutente=u.ID";
 
         try
@@ -65,7 +65,7 @@ public class UtenteDAO
 
     public void modificaDataUltimoAccesso(int ID)
     {
-        String query = "UPDATE utente SET data_Ultimo_Accesso = CURRENT_TIMESTAMP() WHERE id = ?";
+        String query = "UPDATE utente SET data_Ultimo_Accesso = CURRENT_TIMESTAMP() WHERE ID = ?";
 
         try
         {

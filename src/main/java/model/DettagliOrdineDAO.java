@@ -21,8 +21,8 @@ public class DettagliOrdineDAO
         List<DettagliOrdine> dettagliOrdineList = new ArrayList<>();
 
         String query = "SELECT d.*, b.tipo FROM dettagli_ordine d " +
-                    "JOIN biglietto b ON b.ID=d.IDbiglietto " +
-                    "WHERE IDordine=?";
+                "JOIN biglietto b ON b.ID=d.IDbiglietto " +
+                "WHERE IDordine=?";
 
         try
         {
@@ -68,7 +68,7 @@ public class DettagliOrdineDAO
 
     public void inserisciDettaglioOrdine(int IDo, DettagliCarrello dettagliCarrello)
     {
-        String query = "INSERT INTO dettagli_Ordine (costo, quantita, IDordine, IDbiglietto) VALUES (?, ?, ?, ?)";
+        String query = "INSERT INTO dettagli_ordine (costo, quantita, IDordine, IDbiglietto) VALUES (?, ?, ?, ?)";
 
         try
         {

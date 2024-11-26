@@ -41,7 +41,7 @@
           <artifactId>tomcat-jdbc</artifactId>
           <version>10.0.17</version>
       </dependency>
-      <!-- JSTL -->
+      <!-- JSLT -->
       <dependency>
           <groupId>org.glassfish.web</groupId>
           <artifactId>jakarta.servlet.jsp.jstl</artifactId>

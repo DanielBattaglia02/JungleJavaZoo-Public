@@ -13,7 +13,7 @@ public class Connessione
         try
         {
             Class.forName("com.mysql.cj.jdbc.Driver").newInstance();
-            String url = "jdbc:mysql://localhost:3306/zoo";
+            String url = "jdbc:mysql://localhost:3306/zoo";    //localhost per locale
             this.con = DriverManager.getConnection(url, "root", "basidati23");
             System.out.println("Connessione avvenuta \n");
         }

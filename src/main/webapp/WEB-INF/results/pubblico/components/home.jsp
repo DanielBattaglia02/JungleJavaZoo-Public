@@ -146,22 +146,19 @@
         <!-- script per adattare le immagini dei galleria-container -->
     <script>
         document.addEventListener('DOMContentLoaded', function() {
-            // Get the boxes
+
             const box1 = document.querySelector('.box1');
             const box2 = document.querySelector('.box2');
             const box3 = document.querySelector('.box3');
             const box4 = document.querySelector('.box4');
 
-            // Function to set the height of box1 equal to box2 and box4 equal to box3
             function setBoxHeights() {
                 box1.style.height = box2.clientHeight + "px";
                 box4.style.height = box3.clientHeight + "px";
             }
 
-            // Set the heights initially
             setBoxHeights();
 
-            // Adjust heights when window is resized
             window.addEventListener('resize', setBoxHeights);
         });
     </script>

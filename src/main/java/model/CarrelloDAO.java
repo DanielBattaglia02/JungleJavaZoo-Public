@@ -55,7 +55,7 @@ public class CarrelloDAO
 
     public void modificaDataUltimoAccesso(int IDc)
     {
-        String query = "UPDATE carrello SET data_Ultimo_Accesso = CURRENT_TIMESTAMP() WHERE id = ?";
+        String query = "UPDATE carrello SET data_Ultimo_Accesso = CURRENT_TIMESTAMP() WHERE ID = ?";
 
         try
         {
@@ -71,7 +71,7 @@ public class CarrelloDAO
 
     public void modificaNote(String note, int IDc)
     {
-        String query = "UPDATE carrello SET note= ? WHERE id = ?";
+        String query = "UPDATE carrello SET note= ? WHERE ID = ?";
 
         try
         {

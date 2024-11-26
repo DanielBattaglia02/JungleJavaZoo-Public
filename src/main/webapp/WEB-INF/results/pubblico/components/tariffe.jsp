@@ -41,10 +41,23 @@
         </div>
 
         <div class="button-container">
-            <button class="shopping-button" onclick="">Raggiungi lo store per l'acquisto dei biglietti</button>
+            <button class="shopping-button" onclick="raggiungiShop()">Raggiungi lo store per l'acquisto dei biglietti</button>
         </div>
 
+            <!-- form nascosto -->
+        <form id="form-shop" action="visualizza-servlet-pubblico" method="post" style="display: none;">
+            <input type="hidden" name="pageName" value="shop">
+        </form>
+
     </div>
+
+    <!-- script per collegare form a due div che fungono da bottono -->
+    <script>
+        function raggiungiShop()
+        {
+            document.getElementById('form-shop').submit();
+        }
+    </script>
 
 </body>
 </html>
